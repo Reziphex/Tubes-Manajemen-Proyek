@@ -611,3 +611,451 @@ table th {
 .with-notes .cover-meta-right {
   text-align: center;
 }
+
+/* ==========================================================================
+   SINGLE-VIEW PPT SLIDE LAYOUTS (tanpa tab, 1 slide = 1 tampilan utuh)
+   ========================================================================== */
+.ppt-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ppt-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.ppt-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Slide 2: Overview */
+.ppt-overview {
+  grid-template-columns: .92fr 1.35fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.ppt-hero-card {
+  background: var(--ink);
+  color: var(--white);
+  padding: 26px 24px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ppt-hero-card .eyebrow {
+  color: #c9d1ba;
+}
+
+.ppt-hero-card .big-num {
+  color: var(--white);
+  font-size: clamp(44px, 4.2vw, 64px);
+}
+
+.ppt-hero-card p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #d6dccb;
+}
+
+.ppt-kpi-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #434a2d;
+}
+
+.ppt-kpi-pair strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--white);
+}
+
+.ppt-kpi-pair span {
+  font-size: 10px;
+  color: #bcc5ae;
+}
+
+.ppt-list {
+  display: grid;
+  gap: 0;
+}
+
+.ppt-list-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ppt-list-row:last-child {
+  border-bottom: 0;
+}
+
+.ppt-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--orange);
+  padding-top: 2px;
+}
+
+.ppt-list-row h3 {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.ppt-list-row p {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Slide 3: Charter */
+.ppt-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+
+.ppt-stat-grid .stat {
+  padding: 10px 0 4px;
+}
+
+.ppt-stat-grid .big-num {
+  font-size: 32px;
+  margin-top: 6px;
+}
+
+.ppt-sys-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ppt-sys-card {
+  background: #f4f5f0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 11px 12px;
+}
+
+.ppt-sys-card strong {
+  font-size: 12px;
+  color: var(--ink-deep);
+  margin-right: 6px;
+}
+
+.ppt-sys-card .mono {
+  font-size: 9.5px;
+  color: var(--orange);
+}
+
+.ppt-sys-card p {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.ppt-panel {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 16px 18px;
+}
+
+.ppt-panel .eyebrow {
+  color: var(--orange);
+  display: block;
+}
+
+.ppt-bullets,
+.ppt-steps {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ppt-bullets strong,
+.ppt-steps strong {
+  color: var(--ink-deep);
+}
+
+/* Slide 4: Schedule / Gantt */
+.ppt-gantt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ppt-w17-badge {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  background: var(--orange-light);
+  color: #7c3418;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border-left: 3px solid var(--orange);
+}
+
+.gantt-head .gantt-w17 {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.ppt-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.ppt-milestones > div {
+  border-top: 2px solid var(--line);
+  padding-top: 9px;
+}
+
+.ppt-milestones > div.highlight {
+  border-top-color: var(--orange);
+}
+
+.ppt-milestones .mono {
+  font-size: 9.5px;
+  color: var(--orange);
+  font-weight: 600;
+  display: block;
+}
+
+.ppt-milestones strong {
+  display: block;
+  font-size: 12.5px;
+  margin: 3px 0;
+  color: var(--ink-deep);
+}
+
+.ppt-milestones p {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Slide 5: Budget */
+.ppt-budget .donut {
+  background: conic-gradient(var(--ink) 0 82.0578%, #94a088 82.0578% 91.7942%, var(--orange) 91.7942%);
+}
+
+/* Slide 6: Finance sensitivity table */
+.ppt-mini-table td,
+.ppt-mini-table th {
+  padding: 9px 6px;
+}
+
+.ppt-mini-table .pos { color: var(--green); }
+.ppt-mini-table .warn { color: #9c6514; }
+.ppt-mini-table .neg { color: var(--red); }
+
+.ppt-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.ppt-tag.pos { background: #e4ebd9; color: var(--green); }
+.ppt-tag.warn { background: #f5ecd2; color: #8c5a10; }
+.ppt-tag.neg { background: #f8e2dc; color: var(--red); }
+
+/* Slide 7: Resources + RACI */
+.ppt-resources-grid {
+  display: grid;
+  grid-template-columns: .88fr 1.25fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.ppt-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ppt-kpi-strip > div {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 11px;
+}
+
+.ppt-kpi-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink-deep);
+  margin: 4px 0 2px;
+}
+
+.ppt-kpi-strip small {
+  display: block;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.ppt-raci {
+  min-width: 520px;
+}
+
+.ppt-raci th,
+.ppt-raci td {
+  padding: 7px 4px;
+  font-size: 9.5px;
+}
+
+/* Slide 8: Risk Matrix + 2 Critical Risk Cards */
+.ppt-risk-card {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+  padding: 13px 15px;
+}
+
+.ppt-risk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ppt-risk-head .mono {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.ppt-risk-card h3 {
+  font-size: 16px;
+  margin: 8px 0 6px;
+}
+
+.ppt-risk-card p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.ppt-risk-card strong {
+  color: var(--ink-deep);
+}
+
+/* Slide 9: Control (FAT-SAT-IST + EVM + Change) */
+.ppt-gate-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ppt-gate-card {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 4px;
+  padding: 13px 14px;
+}
+
+.ppt-gate-card .eyebrow {
+  color: var(--orange);
+  font-size: 9px;
+}
+
+.ppt-gate-card h3 {
+  font-size: 19px;
+  margin: 6px 0 4px;
+}
+
+.ppt-gate-card p {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ppt-evm-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ppt-evm-row small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.ppt-evm-row strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: -.03em;
+  color: var(--ink-deep);
+  margin: 4px 0 2px;
+}
+
+.ppt-evm-row strong small {
+  display: inline;
+  font-size: 13px;
+}
+
+.ppt-evm-row span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Responsif untuk layout single-view */
+@media (max-width: 1100px) {
+  .ppt-two-col,
+  .ppt-overview,
+  .ppt-resources-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ppt-milestones,
+  .ppt-gate-flow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .ppt-milestones,
+  .ppt-gate-flow,
+  .ppt-sys-grid,
+  .ppt-kpi-strip,
+  .ppt-evm-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,109 +1,325 @@
-/* Alur presentasi PAB-1. Semua skenario dan angka mengacu pada laporan pengguna. */
+/* Alur presentasi PAB-1: 10 slide tunggal ala PPT, tanpa tab tersembunyi atau klik tambahan.
+ * Seluruh data mengacu langsung pada Laporan_Tugas_Besar_PAB1_Gantt_Clean.docx. */
 window.PABStory = {
   create(ctx) {
-    const {D,state,icon,n,e,tabs,pane,foot,callout,detail} = ctx;
-    state.story={system:'power',journey:0,stress:0,handoff:'installation',riskCase:'R01',riskAnswer:null,gates:[false,false,false]};
-    Object.assign(state.tabs,{charter:'solution',schedule:'journey',budget:'flow',finance:'story',resources:'handoff',risks:'case',control:'gate'});
-    let journeyTimer=null;
-    const s=()=>state.story;
-    const action=(name,value,label,classes='')=>`<button class="story-action ${classes}" data-story="${name}" data-value="${value}">${label}</button>`;
-    const source=()=>D.slides[state.index];
-    function frame(group,options,html) {
-      const slide=source();
-      return `<p class="lede story-hook">${e(slide.hook)}</p><div class="slide-body story-body">${group?tabs(group,options):''}${group?pane(group,html):html}</div>${foot(`<span class="story-next-label">${state.index===9?'CONCLUSION':'ALUR BERIKUTNYA'}</span> ${e(slide.bridge)}`,slide.source)}`;
+    const {D, state, icon, n, e, foot, callout} = ctx;
+    const source = () => D.slides[state.index];
+    const riskClass = score => score >= 17 ? 'critical' : score >= 10 ? 'high' : score >= 5 ? 'medium' : 'low';
+
+    function frame(html) {
+      const slide = source();
+      return `<p class="lede story-hook">${e(slide.hook)}</p><div class="slide-body ppt-body">${html}</div>${foot(`<span class="story-next-label">${state.index === 9 ? 'KEPUTUSAN' : 'ALUR BERIKUTNYA'}</span> ${e(slide.bridge)}`, slide.source)}`;
     }
+
+    /* SLIDE 2: OVERVIEW — 5 deliverable & 3 patokan utama */
     function overview() {
-      const stops=[['Apa hasilnya?','Solusi & lingkup','Project charter',2],['Kapan siap?','Perjalanan 24 minggu','WBS + Gantt',3],['Dana kapan?','Alokasi & arus kas','Cost plan',4],['Apakah layak?','Uji tiga skenario','Financial analysis',5],['Siapa bertugas?','Tim & akuntabilitas','Resource plan + RACI',6],['Jika terganggu?','Respons & bukti uji','Risk management',7]];
-      return frame(null,null,`<div class="story-overview"><div class="story-challenge"><span class="eyebrow">TANTANGAN PROYEK</span><div class="challenge-value">500<span>kW IT</span></div><h3>Harus siap<br>sebagai satu fasilitas.</h3><p>Daya, pendingin, fiber, dan pengawasan harus terintegrasi sebelum perangkat komputasi diterima.</p><div class="challenge-baseline"><span><strong>24</strong> minggu</span><span><strong>USD 4,704 jt</strong> investasi</span></div></div><div><div class="story-route"><svg viewBox="0 0 750 350" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="route-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="m0 0 6 3-6 3" fill="none" stroke="#839878" stroke-width="1.3"/></marker></defs><path d="M125 80H625V265H125" fill="none" stroke="#9aab8d" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#route-arrow)"/></svg>${stops.map((a,i)=>`<button class="route-step route-step-${i}" data-goto="${a[3]}"><span class="route-number">0${i+1}</span><small>${a[0]}</small><strong>${a[1]}</strong><span class="route-deliverable">${a[2]}</span></button>`).join('')}</div><div class="route-destination">${icon('flag')} Akhir perjalanan: <strong>bukti uji → keputusan serah terima → evaluasi replikasi</strong></div></div></div>`);
+      const items = [
+        ['01', 'Project Charter', 'Target 500 kW IT, 4 sistem fasilitas, batas lingkup & gate G1–G3'],
+        ['02', 'WBS & Gantt 24 Minggu', '11 kelompok kerja, jalur kritis & titik temu akhir W17'],
+        ['03', 'Anggaran & Kelayakan', 'Investasi USD 4,704 jt, puncak kas B5, NPV/IRR & sensitivitas'],
+        ['04', 'Sumber Daya & RACI', '6 fungsi internal (107 minggu-orang), 4 vendor & matriks akuntabilitas'],
+        ['05', 'Risk Matrix & Kendali', '15 risiko terukur, gerbang FAT–SAT–IST, EVM W16 & change control']
+      ];
+      return frame(`<div class="ppt-two-col ppt-overview">
+        <div class="ppt-hero-card">
+          <span class="eyebrow">PILOT INFRASTRUKTUR AI</span>
+          <div class="big-num">500 <small>kW IT</small></div>
+          <p>Membangun pilot data hall modular 4 rak × 125 kW yang siap menerima perangkat komputasi dengan seluruh sistem teruji bersama.</p>
+          <div class="ppt-kpi-pair">
+            <div><strong>24 <small>minggu</small></strong><span>Baseline W24 · 18 Jun 2027</span></div>
+            <div><strong>USD 4,704 <small>jt</small></strong><span>Investasi awal (≈ Rp77,62 M)</span></div>
+          </div>
+        </div>
+        <div class="ppt-list">
+          ${items.map(a => `<div class="ppt-list-row"><span class="ppt-num">${a[0]}</span><div><h3>${a[1]}</h3><p>${a[2]}</p></div></div>`).join('')}
+        </div>
+      </div>`);
     }
-    const systems={
-      power:{name:'Daya',icon:'bolt',owner:'ME + V3',role:'Menjaga pasokan daya ke rak.',items:['Switchgear, UPS N+1, PDU, dan genset nominal 1.000 kVA.','Uji perpindahan daya dan skenario kegagalan sesuai desain.','Kesiapan energisasi kampus dikonfirmasi sebelum W20.'],note:'N+1 adalah sasaran redundansi yang harus diverifikasi; kecukupan genset juga memerlukan pemeriksaan faktor daya dan derating.'},
-      cooling:{name:'Pendinginan',icon:'water',owner:'ME + V3',role:'Membuang panas melalui sistem pendingin cair.',items:['CDU, loop pendingin, chiller, serta pompa/CDU N+1.','Pressure test, flushing, sensor kebocoran, dan uji respons pendingin.','Target PUE desain ≤1,25; sekitar 625 kW daya fasilitas pada 500 kW IT.'],note:'Daya dan pendinginan dipasang paralel W18–W20. Konflik pekerjaan pada keduanya dapat menggeser jalur kritis.'},
-      fiber:{name:'Dua rute fiber',icon:'network',owner:'NW + V4',role:'Menghubungkan fasilitas melalui rute fisik yang beragam.',items:['Pembangunan jalur serta terminasi W12–W17.','Audit peta rute dan bukti physical diversity.','Cegah dua jalur yang ternyata memiliki satu titik kegagalan bersama.'],note:'Yang diterima mencakup bukti dua rute fisik, bukan sekadar dua sambungan dengan lintasan yang sama.'},
-      control:{name:'Pengawasan',icon:'shield',owner:'NW / ME + vendor',role:'Memantau fasilitas dan mengelola alarm.',items:['BMS/DCIM, keamanan, dan deteksi kebakaran.','Periksa konfigurasi serta integrasi alarm dalam commissioning.','Manual operasi dan pelatihan masuk paket serah terima.'],note:'Proyek menyerahkan fasilitas dan bukti penerimaannya. GPU dan server berada di luar ruang lingkup.'}
-    };
-    function solution() {
-      const current=systems[s().system];
-      return `<div class="solution-layout"><div><div class="systems-map"><svg viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true"><path class="${s().system==='power'?'active':''}" d="M145 65H235V140H300"/><path class="${s().system==='cooling'?'active':''}" d="M145 215H235V140H300"/><path class="${s().system==='fiber'?'active':''}" d="M455 65H365V140H300"/><path class="${s().system==='control'?'active':''}" d="M455 215H365V140H300"/></svg>${Object.entries(systems).map(([id,a])=>`<button class="system-node system-${id} ${s().system===id?'active':''}" data-story="system" data-value="${id}">${icon(a.icon)}<strong>${a.name}</strong><small>${a.owner}</small></button>`).join('')}<div class="hall-core"><span class="eyebrow">PAB-1 / DATA HALL</span><div class="mini-racks">${Array.from({length:4},()=>icon('server')).join('')}</div><strong>500 <small>kW IT</small></strong><span>4 rak × 125 kW</span></div></div><div class="schematic-note">Skema hubungan konseptual · pilih sistem untuk mengikuti alurnya.</div></div><div class="story-detail"><span class="eyebrow">FUNGSI → PENANGGUNG JAWAB → BUKTI</span><h3>${current.name}</h3><p class="system-role">${current.role}</p><ul>${current.items.map(t=>`<li>${t}</li>`).join('')}</ul><p class="story-small-note">${current.note}</p></div></div>`;
+
+    /* SLIDE 3: CHARTER — Target, 4 sistem, batas lingkup & bukti penerimaan */
+    function charter() {
+      const systems = [
+        ['Daya', 'ME + V3', 'Switchgear, UPS N+1, PDU, genset 1.000 kVA'],
+        ['Pendingin Cair', 'ME + V3', 'CDU, loop pendingin, chiller, pompa N+1'],
+        ['Dua Rute Fiber', 'NW + V4', 'Jalur & terminasi W12–W17, bukti physical diversity'],
+        ['Pengawasan', 'NW / ME', 'BMS/DCIM, keamanan fisik & deteksi kebakaran']
+      ];
+      return frame(`<div class="ppt-two-col">
+        <div>
+          <div class="ppt-stat-grid">
+            <div class="stat"><div class="kicker">KAPASITAS IT</div><div class="big-num">500 <small>kW</small></div><p>4 rak × 125 kW</p></div>
+            <div class="stat"><div class="kicker">SERAH TERIMA</div><div class="big-num">W24</div><p>18 Jun 2027 · tol. W26</p></div>
+            <div class="stat"><div class="kicker">INVESTASI AWAL</div><div class="big-num">4,704 <small>jt</small></div><p>USD, incl. kontingensi</p></div>
+            <div class="stat"><div class="kicker">PUE DESAIN</div><div class="big-num">≤1,25</div><p>±625 kW daya fasilitas</p></div>
+          </div>
+          <div class="subtle-label" style="margin-top:16px">4 SISTEM FASILITAS TERINTEGRASI</div>
+          <div class="ppt-sys-grid">
+            ${systems.map(s => `<div class="ppt-sys-card"><strong>${s[0]}</strong><span class="mono">${s[1]}</span><p>${s[2]}</p></div>`).join('')}
+          </div>
+        </div>
+        <div class="ppt-col-stack">
+          <div class="ppt-panel">
+            <span class="eyebrow">DEFINITION OF DONE / BUKTI PENERIMAAN</span>
+            <ul class="ppt-bullets">
+              <li><strong>100% beban 4 jam</strong> — uji integrasi (IST) & load bank tanpa gangguan.</li>
+              <li><strong>Redundansi N+1 terverifikasi</strong> — UPS, pompa/CDU, dan uji perpindahan daya.</li>
+              <li><strong>Dokumen & izin lengkap</strong> — as-built, manual, pelatihan & punch list kritis ditutup.</li>
+            </ul>
+          </div>
+          ${callout('<strong>Di luar lingkup:</strong> GPU/server, pembangkit listrik kampus, remediasi lahan, dan operasi setelah serah terima.')}
+          <div class="gate-row">
+            <div class="gate"><strong>G1 <span class="accent">/ W1</span></strong><p>Charter & asumsi disetujui</p></div>
+            <div class="gate"><strong>G2 <span class="accent">/ W11</span></strong><p>Desain & antarmuka final</p></div>
+            <div class="gate"><strong>G3 <span class="accent">/ W20</span></strong><p>Instalasi siap SAT</p></div>
+          </div>
+        </div>
+      </div>`);
     }
-    function charterTargets() {
-      return `<div class="two-col"><div><div class="story-targets">${[['500 kW','Kapasitas IT'],['W24','Serah terima'],['USD 4,704 jt','Investasi awal'],['≤1,25','PUE desain']].map(a=>`<div><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('')}</div>${callout('<strong>Hasil yang diserahkan:</strong> fasilitas siap menerima komputasi, termasuk desain, izin, sipil, modul, sistem fasilitas, pengujian, dokumen, dan pelatihan.')}<p class="chart-note">GPU/server, pembangkit kampus, remediasi, dan operasi setelah serah terima berada di luar lingkup.</p></div><div class="story-detail"><span class="eyebrow">DEFINITION OF DONE</span><h3>Kapan dinyatakan siap?</h3><ul><li>100% beban selama empat jam dan IST lulus.</li><li>Redundansi UPS serta pompa/CDU N+1 diuji.</li><li>Izin serta inspeksi lengkap; punch list kritis ditutup.</li><li>As-built, manual operasi, dan pelatihan diterima.</li><li>Prasyarat tapak, daya kampus, dan slot produksi dikonfirmasi.</li></ul><div class="gate-row"><div class="gate"><strong>G1 / W1</strong><p>Charter</p></div><div class="gate"><strong>G2 / W11</strong><p>Desain</p></div><div class="gate"><strong>G3 / W20</strong><p>Siap SAT</p></div></div></div></div>`;
+
+    /* SLIDE 4: JADWAL & GANTT 24 MINGGU — Langsung tampil penuh dengan sorotan W17 */
+    function schedule() {
+      return frame(`<div class="ppt-schedule">
+        <div class="ppt-gantt-top">
+          <div class="legend">
+            <span><i></i> Jalur kritis (nol float)</span>
+            <span><i class="green"></i> Aktivitas dengan float</span>
+          </div>
+          <div class="ppt-w17-badge">TITIK TEMU KRITIS: <strong>AKHIR W17</strong> (Modul V1 &amp; M&amp;E V3 wajib siap bersamaan)</div>
+        </div>
+        <div class="gantt-scroll">
+          <div class="gantt-table">
+            <div class="gantt-head"><span>KELOMPOK AKTIVITAS</span>${Array.from({length: 24}, (_, i) => `<span class="${i === 16 ? 'gantt-w17' : ''}">${i + 1}</span>`).join('')}</div>
+            ${D.gantt.map((r, i) => `<div class="gantt-row"><span class="gantt-label">${r.label}</span><div class="gantt-bar ${r.critical ? 'critical' : ''} ${i === 10 ? 'last' : ''}" style="grid-column:${r.start + 1} / ${r.end + 2}" title="${e(r.label)} · W${r.start}–W${r.end}"></div></div>`).join('')}
+          </div>
+        </div>
+        <div class="ppt-milestones">
+          <div><span class="mono">W1–W9</span><strong>Charter, BoD &amp; PO</strong><p>Freeze antarmuka W7; award V1 &amp; PO M&amp;E V3 di W9.</p></div>
+          <div class="highlight"><span class="mono">W10–W17</span><strong>Konvergensi W17</strong><p>Fabrikasi M&amp;E (8 mgg) dan modul prefab bertemu akhir W17.</p></div>
+          <div><span class="mono">W18–W23</span><strong>Instalasi &amp; Uji</strong><p>Instalasi paralel W18–W20 → SAT W21–W22 → IST W23.</p></div>
+          <div><span class="mono">W24 (Tol. W26)</span><strong>Serah Terima</strong><p>Baseline 18 Jun 2027; cadangan toleransi 2 minggu.</p></div>
+        </div>
+      </div>`);
     }
-    function charter(){return frame('charter',[['solution','Ikuti hubungan sistem'],['targets','Target & batas lingkup']],state.tabs.charter==='solution'?solution():charterTargets());}
-    const phases=[
-      ['W1','Tetapkan arah','Charter menerima tujuan, anggaran, dan prasyarat. Survei serta BoD menjadi dasar keputusan berikutnya.'],
-      ['W7','Bekukan antarmuka','BoD dan antarmuka daya/pendingin dibekukan agar fabrikasi dapat berjalan paralel dengan desain detail.'],
-      ['W9','Lepaskan kontrak','Award V1 dan PO M&E V3 membuka dua cabang yang sama-sama memengaruhi awal instalasi.'],
-      ['W17','Pertemukan dua cabang','Peralatan M&E harus tiba dan modul harus terpasang. Keduanya menjadi prasyarat instalasi pada W18.'],
-      ['W20','Selesaikan instalasi','Daya dan pendingin W18–W20 berjalan paralel; sistem harus aman untuk energisasi dan SAT.'],
-      ['W24','Buktikan lalu serahkan','SAT W21–W22, IST dan inspeksi W23, kemudian dokumen, pelatihan, dan serah terima W24.']
-    ];
-    function journey(){
-      const phase=phases[s().journey];
-      return `<div class="journey-controls"><span class="subtle-label">PERJALANAN DARI CHARTER KE SERAH TERIMA</span><div>${action('play','',icon(journeyTimer?'clock':'play')+(journeyTimer?'Jeda alur':'Putar alur'),'solid')}${action('rewind','','Ulang dari awal','')}</div></div><div class="journey-rail">${phases.map((a,i)=>`<button class="journey-step ${i<=s().journey?'done':''} ${i===s().journey?'current':''}" data-story="journey" data-value="${i}" aria-pressed="${i===s().journey}"><strong>${a[0]}</strong><span>${a[1]}</span></button>`).join('')}</div><div class="journey-network"><svg viewBox="0 0 900 235" preserveAspectRatio="none" aria-hidden="true"><path d="M235 65H330L410 117H490M235 170H330L410 117M490 117H600"/></svg><div class="supply-lanes"><div class="supply-lane ${s().journey>=2?'lit':''}"><span class="lane-code">V3 / M&E</span><strong>Fabrikasi & pengiriman</strong><small>W10–W17 · 8 minggu</small><i></i></div><div class="supply-lane ${s().journey>=2?'lit':''}"><span class="lane-code">V1 / MODUL</span><strong>Fabrikasi → kirim → pasang</strong><small>W10–W15 → W16–W17</small><i></i></div></div><div class="merge-node ${s().journey>=3?'lit':''}"><span>TITIK TEMU</span><strong>W17</strong><small>Modul & M&E siap</small></div><div class="after-merge"><div class="${s().journey>=4?'lit':''}"><strong>Instalasi</strong><span>W18–W20</span></div><div class="${s().journey>=5?'lit':''}"><strong>SAT → IST</strong><span>W21–W23</span></div><div class="${s().journey>=5?'lit':''}"><strong>Serah terima</strong><span>W24 / 18 Juni 2027</span></div></div></div><div class="journey-caption" aria-live="polite"><strong>${phase[0]} · ${phase[1]}</strong><p>${phase[2]}</p></div>`;
+
+    /* SLIDE 5: ANGGARAN & ARUS KAS — Donut + CAPEX + Puncak Kas B5 sekaligus */
+    function budget() {
+      return frame(`<div class="budget-layout ppt-budget">
+        <div>
+          <div class="donut-area">
+            <div class="donut" role="img" aria-label="CAPEX langsung 82,1%, kontingensi 8,2%, OPEX proyek 9,7%">
+              <div class="donut-label"><small>TOTAL INVESTASI</small><strong>4,704</strong><small>JUTA USD</small></div>
+            </div>
+            <div class="budget-legend">
+              ${[
+                ['CAPEX langsung', 'USD 3.860 rb', '#2c3018', '82,1%'],
+                ['OPEX proyek (24 mgg)', 'USD 458 rb', '#94a088', '9,7%'],
+                ['Kontingensi (10%)', 'USD 386 rb', '#b9522a', '8,2%']
+              ].map(a => `<div class="budget-part"><i style="background:${a[2]}"></i><span>${a[0]}<strong>${a[1]}</strong><span class="muted">${a[3]}</span></span></div>`).join('')}
+            </div>
+          </div>
+          ${callout('<strong>≈ Rp77,62 miliar</strong> (kurs asumsi Rp16.500/USD).<br><strong>Puncak Arus Kas B5 (W17–W20): USD 1.493,6 rb</strong> — 34,6% biaya proyek sebelum kontingensi.')}
+          <p class="chart-note">Jika CAPEX langsung naik +10% (+USD 386 rb), seluruh kontingensi habis; +15% memerlukan tambahan dana yang disetujui.</p>
+        </div>
+        <div>
+          <div class="subtle-label">RINCIAN CAPEX LANGSUNG · USD RIBU (TOP 3 = 69,9%)</div>
+          <div class="capex-list">
+            ${D.capex.map(a => `<div class="capex-item"><span>${a[0]}</span><strong>${n(a[1])}</strong><span class="mini-bar"><i style="width:${a[1] / 1100 * 100}%"></i></span></div>`).join('')}
+          </div>
+          <p class="chart-note">Total sebelum kontingensi: USD 4.318 rb (CAPEX USD 3.860 rb + OPEX proyek USD 458 rb).</p>
+        </div>
+      </div>`);
     }
-    function schedule(){const t=state.tabs.schedule;return frame('schedule',[['journey','Alur 24 minggu'],['gantt','Gantt'],['wbs','WBS level 2'],['critical','Simulasi keterlambatan']],t==='journey'?journey():t==='gantt'?detail.gantt():t==='wbs'?detail.wbs():detail.critical());}
-    function moneyFlow(){
-      const extra=3860*s().stress/100,remaining=386-extra;
-      return `<div class="money-heading"><div><span class="eyebrow">DANA AWAL</span><strong>USD 4,704 <small>juta</small></strong></div><p>Alokasi membangun fasilitas, menjalankan proyek,<br>dan menyiapkan cadangan yang dikendalikan.</p></div><div class="money-envelopes">${[['01','CAPEX langsung','3,860 jt','Fasilitas & sistem','82,1%',82.1],['02','OPEX proyek','458 rb','Pelaksanaan 24 minggu','9,7%',9.7],['03','Kontingensi','386 rb','Cadangan dengan persetujuan','8,2%',8.2]].map(a=>`<div class="money-envelope"><span class="eyebrow">${a[0]} / ${a[1]}</span><strong>USD ${a[2]}</strong><p>${a[3]}</p><div class="money-bar"><i style="width:${a[5]}%"></i></div><small>${a[4]} dari total investasi</small></div>`).join('')}</div><div class="reserve-story"><div><span class="eyebrow">BAGAIMANA JIKA CAPEX LANGSUNG NAIK?</span><div class="story-choices">${[0,5,10,15].map(v=>action('stress',v,v===0?'Dasar':`+${v}%`,s().stress===v?'selected':'')).join('')}</div><p>Tambahan biaya <strong>USD ${n(extra)} rb</strong>. OPEX proyek mengikuti dasar.</p></div><div class="reserve-result ${remaining<0?'negative':''}"><small>${remaining<0?'KEKURANGAN DANA':'SISA KONTINGENSI'}</small><strong>USD ${n(Math.abs(remaining))} <span>rb</span></strong><p>${remaining>0?'Cadangan tersisa, penggunaannya tetap perlu persetujuan.':remaining===0?'Seluruh cadangan terpakai.':'Perlu penghematan atau tambahan dana yang disetujui.'}</p></div></div><p class="chart-note">Modul, daya, dan pendingin = 69,9% CAPEX langsung. Puncak kas B5 = USD 1.493,6 rb pada W17–W20.</p>`;
+
+    /* SLIDE 6: KELAYAKAN FINANSIAL — KPI + Kurva 10 Tahun + Tabel 3 Skenario */
+    function finance() {
+      const CF = [-4704000, 626000, 890000, 890000, 890000, 890000, 710000, 890000, 890000, 890000, 890000];
+      const cumulative = [];
+      CF.reduce((a, v, i) => (cumulative[i] = (a + v) / 1000, a + v), 0);
+      const x = i => 55 + i * 45, y = v => 24 + (4000 - v) / 9000 * 170;
+      const points = cumulative.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+      const chart = `<svg class="chart-svg" viewBox="0 0 530 232" role="img" aria-label="Arus kas bersih kumulatif 10 tahun, pulih di tahun ke-6">
+        ${[-4000, -2000, 0, 2000, 4000].map(v => `<line class="chart-grid" x1="51" y1="${y(v)}" x2="514" y2="${y(v)}"/><text x="42" y="${y(v) + 4}" text-anchor="end">${n(v)}</text>`).join('')}
+        <line x1="51" y1="${y(0)}" x2="514" y2="${y(0)}" stroke="#9da492" stroke-dasharray="4 4"/>
+        <polygon points="55,${y(0)} ${points} 505,${y(0)}" fill="#dce2d2" opacity=".55"/>
+        <polyline points="${points}" stroke="#2c3018" stroke-width="2.8" fill="none"/>
+        ${cumulative.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === 6 ? 5.5 : 3}" fill="${i === 6 ? '#b9522a' : '#2c3018'}"/><text x="${x(i)}" y="218" text-anchor="middle">T${i}</text>`).join('')}
+        <text x="${x(6) + 9}" y="${y(cumulative[6]) - 11}" style="fill:#b9522a;font-size:10px;font-weight:700">Pulih Th ke-6</text>
+      </svg>`;
+
+      const scenarios = [
+        ['Dasar (Baseline)', 'Tarif USD 220 · CAPEX dasar', '+USD 423,1 rb', 'Layak bersyarat', 'pos'],
+        ['Pendapatan −5%', 'CAPEX tetap · margin menipis', '+USD 29,5 rb', 'Sangat tipis', 'warn'],
+        ['Pend. −5% & CAPEX +5%', 'Dua asumsi memburuk bersamaan', '−USD 182,8 rb', 'Evaluasi ulang', 'neg']
+      ];
+
+      return frame(`<div class="finance-layout">
+        <div>
+          <div class="finance-stats">
+            <div><div class="kicker">NPV DASAR (10%)</div><div class="big-num accent">+423 <small>rb</small></div></div>
+            <div><div class="kicker">IRR DASAR</div><div class="big-num">11,99<small>%</small></div></div>
+            <div><div class="kicker">PAYBACK</div><div class="big-num">5,73 <small>th</small></div></div>
+          </div>
+          ${chart}
+          <div class="finance-assumptions">Arus kas kumulatif sebelum diskonto (USD ribu · Th 0–10). Pendapatan penuh <strong>USD 1,32 jt/th</strong> (USD 220/kW/bln; Th 1 utilisasi 80%); OPEX operasi USD 430 rb/th; reinvestasi Th 6 USD 180 rb.</div>
+        </div>
+        <div class="ppt-col-stack">
+          <div class="ppt-panel">
+            <span class="eyebrow">UJI SENSITIVITAS NPV (10 TAHUN · DISKONTO 10%)</span>
+            <table class="ppt-mini-table" style="margin-top:10px">
+              <thead><tr><th>Skenario</th><th>NPV</th><th>Status</th></tr></thead>
+              <tbody>
+                ${scenarios.map(s => `<tr><td><strong>${s[0]}</strong><div class="muted" style="font-size:9.5px">${s[1]}</div></td><td class="mono ${s[4]}"><strong>${s[2]}</strong></td><td><span class="ppt-tag ${s[4]}">${s[3]}</span></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${callout('<strong>Implikasi keputusan:</strong> kelayakan sangat sensitif terhadap tarif/utilisasi dan kenaikan CAPEX. Validasi kontrak tenant sebelum komitmen belanja besar.', 'orange')}
+          <p class="chart-note">Model sebelum pajak, tanpa utang, inflasi, atau nilai sisa; listrik diteruskan ke tenant.</p>
+        </div>
+      </div>`);
     }
-    function budget(){const t=state.tabs.budget;return frame('budget',[['flow','Ikuti aliran biaya'],['budget','Rincian CAPEX'],['cashflow','Puncak arus kas']],t==='flow'?moneyFlow():t==='budget'?detail.budgetBreakdown():detail.cashflow());}
-    const financeCases=[['Dasar',0,0,'Tarif dan CAPEX mengikuti model dasar.'],['Pendapatan −5%',-5,0,'CAPEX tetap; ruang kelayakan hampir habis.'],['Pendapatan −5%, CAPEX +5%',-5,5,'Dua asumsi berubah bersamaan.']];
-    function financeStory(){
-      const value=ctx.npv(),selected=financeCases.findIndex(a=>a[1]===state.revenue&&a[2]===state.capex);
-      return `<div class="income-flow"><div><span>KAPASITAS</span><strong>500 <small>kW</small></strong></div>${icon('right')}<div><span>TARIF DASAR</span><strong>USD 220</strong><small>/ kW / bulan</small></div>${icon('right')}<div><span>PENDAPATAN PENUH</span><strong>USD 1,32 jt</strong><small>/ tahun</small></div>${icon('right')}<div class="income-end"><span>KAS NORMAL DASAR</span><strong>USD 890 rb</strong><small>/ tahun, setelah OPEX</small></div></div><div class="finance-story-grid"><div><span class="eyebrow">SEKARANG UBAH ASUMSINYA</span><div class="finance-case-list">${financeCases.map((a,i)=>`<button class="finance-case ${selected===i?'selected':''}" data-story="finance-case" data-value="${i}"><span>0${i+1}</span><div><strong>${a[0]}</strong><p>${a[3]}</p></div>${icon('right')}</button>`).join('')}</div><p class="chart-note">OPEX operasi USD 430 rb/tahun. Tahun 1: utilisasi 80%. Reinvestasi USD 180 rb pada tahun 6.</p></div><div class="story-npv ${value<0?'negative':'positive'}" aria-live="polite"><span class="eyebrow">NPV / 10 TAHUN / DISKONTO 10%</span><strong>${value<0?'−':'+'}${n(Math.abs(value)/1000,1)} <small>rb USD</small></strong><p>${value<0?'Pada skenario ini, keputusan perlu dievaluasi ulang.':'Pada skenario ini, NPV masih positif; prasyarat tetap harus dipastikan.'}</p><div class="npv-assumptions">Pendapatan ${state.revenue>0?'+':''}${state.revenue}% · CAPEX total +${state.capex}%</div><div class="finance-baseline"><span>IRR dasar <strong>11,99%</strong></span><span>Payback dasar <strong>5,73 tahun</strong></span></div></div></div><p class="story-small-note">Skenario, bukan hasil operasi aktual. CAPEX total dasar USD 4,246 jt; OPEX dan reinvestasi tetap. Model sebelum pajak, tanpa utang, inflasi, dan nilai sisa; listrik diteruskan ke tenant.</p>`;
+
+    /* SLIDE 7: SUMBER DAYA, VENDOR & MATRIKS RACI — Tampil penuh sekaligus */
+    function resources() {
+      const raciRows = [
+        ['Charter', 'R', 'C', 'C', 'C', 'C', 'C', 'A', '–', '–', '–', '–'],
+        ['Desain detail', 'I', 'A', 'C', 'C', '–', 'C', 'I', 'C', 'R', 'C', 'C'],
+        ['Fabrikasi M&E', 'I', 'A', 'C', '–', 'C', '–', 'I', '–', 'C', 'R', '–'],
+        ['Pondasi & modul', 'I', 'C', 'A', '–', '–', 'C', 'I', 'R', 'C', 'C', '–'],
+        ['Instalasi daya/pendingin', 'I', 'A', 'C', '–', '–', 'C', 'I', 'R', 'C', 'R', '–'],
+        ['Jaringan & BMS', 'I', 'C', 'C', 'A', '–', 'C', 'I', 'R', 'C', 'R', 'R'],
+        ['SAT / IST', 'I', 'A', 'C', 'C', '–', 'C', 'I', 'C', 'R', 'R', '–'],
+        ['Serah terima', 'R', 'C', 'C', 'C', '–', 'C', 'A', 'C', 'R', 'R', '–']
+      ];
+      return frame(`<div class="ppt-resources-grid">
+        <div class="ppt-col-stack">
+          <div class="ppt-kpi-strip">
+            <div><span class="kicker">TIM INTERNAL</span><strong>6 Fungsi</strong><small>107 minggu-orang · USD 258 rb</small></div>
+            <div><span class="kicker">PUNCAK B3</span><strong class="accent">91,7%</strong><small>22/24 minggu-orang</small></div>
+            <div><span class="kicker">KONTRAK VENDOR</span><strong>97,7%</strong><small>porsi CAPEX langsung</small></div>
+          </div>
+          <div class="subtle-label" style="margin-top:4px">4 MITRA EKSTERNAL UTAMA</div>
+          <div class="vendor-list">
+            ${D.vendors.map(v => `<div class="vendor-card"><span class="vendor-code">${v[0]}</span><div><strong>${v[1]}</strong><p>${v[3]} · ${v[4]}</p></div><span class="vendor-price">${v[2]}</span></div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="subtle-label">MATRIKS RACI PAKET KERJA UTAMA (1 AKUNTABEL / BARIS)</div>
+          <div class="table-wrap">
+            <table class="raci-table ppt-raci">
+              <thead><tr><th>PAKET KERJA</th>${['PM', 'ME', 'CM', 'NW', 'PC', 'HSE', 'SP', 'V1', 'V2', 'V3', 'V4'].map(v => `<th class="center">${v}</th>`).join('')}</tr></thead>
+              <tbody>${raciRows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="center"><span class="raci-badge ${v === 'A' ? 'a' : v === 'R' ? 'r' : ''}">${v}</span></td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div class="raci-explainer"><span><strong>R</strong> Melaksanakan</span><span><strong>A</strong> Akuntabilitas akhir</span><span><strong>C</strong> Dikonsultasikan</span><span><strong>I</strong> Diinformasikan</span><span><strong>SP</strong> Sponsor</span></div>
+        </div>
+      </div>`);
     }
-    function finance(){return frame('finance',[['story','Dari pendapatan ke keputusan'],['model','Grafik & slider sensitivitas']],state.tabs.finance==='story'?financeStory():`<div class="legacy-slide-content">${detail.finance()}</div>`);}
-    const handoffs={
-      installation:{name:'Instalasi daya & pendingin',when:'W18–W20',r:'V1 + V3',a:'ME',result:'Daya dan pendingin siap untuk SAT.',consult:'CM, HSE, dan V2 dikonsultasikan; PM serta sponsor diinformasikan.'},
-      module:{name:'Pondasi & pemasangan modul',when:'W10–W17',r:'V1',a:'CM',result:'Tapak, pondasi, dan modul siap menerima instalasi.',consult:'ME, HSE, dan V2 dikonsultasikan; V3 juga terlibat pada antarmuka modul.'},
-      fiber:{name:'Kontrak & pembangunan fiber',when:'W8–W17',r:'PC + V4',a:'NW',result:'Bukti dua rute fisik dan hasil terminasi tersedia.',consult:'ME, CM, serta HSE dikonsultasikan; PM dan sponsor diinformasikan.'},
-      handover:{name:'As-built, pelatihan & serah terima',when:'W24',r:'PM + V2 + V3',a:'Sponsor',result:'Dokumen, pelatihan, dan penerimaan diselesaikan.',consult:'ME, CM, NW, HSE, dan V1 dikonsultasikan sesuai matriks laporan.'}
-    };
-    function handoff(){
-      const a=handoffs[s().handoff];
-      return `<div class="handoff-options">${Object.entries(handoffs).map(([id,v])=>action('handoff',id,v.name.split(' & ')[0],s().handoff===id?'selected':'')).join('')}</div><div class="handoff-title"><span class="eyebrow">${a.when}</span><h3>${a.name}</h3></div><div class="handoff-flow"><div><span class="role-tag">R / MELAKSANAKAN</span><strong>${a.r}</strong><p>Menghasilkan pekerjaan dan bukti sesuai lingkup kontrak.</p></div>${icon('right')}<div class="accountable-node"><span class="role-tag">A / AKUNTABILITAS AKHIR</span><strong>${a.a}</strong><p>Memegang akuntabilitas hasil paket kerja ini.</p></div>${icon('right')}<div><span class="role-tag">HASIL YANG DIJAGA</span><h3>${a.result}</h3></div></div><div class="handoff-consult">${a.consult}</div><div class="people-bottom"><div><span class="eyebrow">6 FUNGSI INTERNAL</span><div class="role-chips">${D.roles.map(r=>`<span>${r[0]}</span>`).join('')}</div></div><div><strong>107</strong><span>minggu-orang<br>USD 258 rb, masuk OPEX proyek</span></div><div><strong>91,7%</strong><span>beban puncak B3<br>22 dari 24 minggu-orang</span></div></div>`;
-    }
-    function resources(){const t=state.tabs.resources;return frame('resources',[['handoff','Alur tanggung jawab'],['team','Tim & kontrak vendor'],['raci','Matriks RACI'],['capacity','Kapasitas personel']],t==='handoff'?handoff():t==='team'?detail.teamResources():t==='raci'?detail.raci():detail.capacity());}
-    function riskCase(){
-      const permit=s().riskCase==='R02',answered=s().riskAnswer!==null;
-      const a=permit?{id:'R02',event:'Izin pondasi baru tersedia awal W14.',before:'Pondasi menunggu izin',installation:'W19',finish:'W25',owner:'HSE + CM + PM',response:'Tahan pekerjaan yang memerlukan izin. Verifikasi persetujuan, lalu hitung ulang jadwal pondasi, modul, dan instalasi.',question:'Apa yang harus dipastikan lebih dulu?',answers:['Bukti izin sebelum pekerjaan dimulai','Mulai pondasi agar target terlihat tercapai'],feedback:'Izin adalah prasyarat pekerjaan. Float tidak membolehkan pekerjaan tanpa izin.'}:{id:'R01',event:'M&E datang 1 minggu lebih lambat.',before:'Peralatan tiba W18',installation:'W19',finish:'W25',owner:'ME + PC + PM',response:'Minta bukti sisa durasi dan rencana pemulihan dari V3. Nilai ekspedisi, biaya, dan proyeksi selesai sebelum keputusan perubahan.',question:'Apa langkah pertama tim?',answers:['Verifikasi progres vendor dan sisa durasi','Langsung menambah anggaran tanpa estimasi'],feedback:'Mulai dari bukti dan jaringan jadwal. Tambahan uang perlu dikaitkan dengan opsi pemulihan yang terukur.'};
-      return `<div class="story-case-top"><span class="pill orange">SIMULASI DARI LAPORAN · BUKAN KEJADIAN AKTUAL</span><div>${action('risk-case','R01','R01 / Pasokan',permit?'':'selected')}${action('risk-case','R02','R02 / Izin',permit?'selected':'')}</div></div><div class="case-layout"><div class="incident-card"><span class="eyebrow">${a.id} / SKOR INHEREN 20</span><div class="incident-week">W17<span>titik temu terancam</span></div><h3>${a.event}</h3><p>${a.question}</p><div class="incident-answers">${a.answers.map((text,i)=>action('risk-answer',i,text,s().riskAnswer===i?'selected':'')).join('')}</div></div><div class="incident-result ${answered?'revealed':''}">${answered?`<span class="eyebrow">${s().riskAnswer===0?'RESPONS BERDASARKAN LAPORAN':'MARI TINJAU KEMBALI PILIHANNYA'}</span><p class="decision-feedback">${a.feedback}</p><div class="impact-chain"><div><small>PEMICU</small><strong>${a.before}</strong></div>${icon('right')}<div><small>INSTALASI</small><strong>${a.installation}</strong></div>${icon('right')}<div><small>SERAH TERIMA</small><strong>${a.finish}</strong></div></div><div class="incident-action"><strong>${a.owner}</strong><p>${a.response}</p></div><span class="pill">Sisa cadangan jadwal: 1 minggu menuju W26</span>`:`<div class="case-prompt">${icon('target')}<h3>Sebelum membuka dampaknya,<br>pilih respons awal tim.</h3><p>Kita akan menelusuri pengaruhnya pada instalasi, tanggal selesai, dan keputusan pemilik risiko.</p></div>`}</div></div>`;
-    }
-    function risks(){const t=state.tabs.risks;return frame('risks',[['case','Masuk ke skenario'],['heatmap','Risk Matrix'],['fishbone','Fishbone'],['pareto','Pareto'],['whys','5 Whys']],t==='case'?riskCase():t==='heatmap'?detail.heatmap():t==='fishbone'?detail.fishbone():t==='pareto'?detail.pareto():detail.whys());}
-    const acceptance=[['SAT diterima','W21–W22 / sistem individual siap'],['IST & load bank lulus','W23 / integrasi, N+1, 100% beban selama 4 jam'],['Bukti serah terima lengkap','Izin/inspeksi, as-built, pelatihan, dan punch list kritis ditutup']];
-    function gate(){
-      const count=s().gates.filter(Boolean).length;
-      return `<div class="proof-route">${[['Pabrik','FAT'],['W21–W22','SAT'],['W23','IST + beban'],['W24','Serah terima']].map((a,i)=>`<div><small>${a[0]}</small><strong>${a[1]}</strong>${i<3?icon('right'):''}</div>`).join('')}</div><div class="acceptance-layout"><div><span class="eyebrow">COBA GATE PENERIMAAN / SIMULASI</span><div class="acceptance-checks">${acceptance.map((a,i)=>`<button role="checkbox" aria-checked="${s().gates[i]}" class="acceptance-check ${s().gates[i]?'checked':''}" data-story="gate" data-value="${i}"><span class="proof-check">${s().gates[i]?icon('check'):''}</span><div><strong>${a[0]}</strong><p>${a[1]}</p></div></button>`).join('')}</div><p class="chart-note">Pilihan di sini hanya demonstrasi persyaratan; bukan bukti pengujian atau penerimaan aktual.</p></div><div class="gate-verdict ${count===3?'ready':''}" aria-live="polite"><span class="eyebrow">STATUS SIMULASI</span><strong>${count}<small>/3 bukti</small></strong><h3>${count===3?'Siap diajukan serah terima.':'Bukti belum lengkap.'}</h3><p>${count===3?'Penanggung jawab tetap memeriksa bukti dan memberikan penerimaan sesuai wewenang.':'Selesai dipasang tidak otomatis berarti siap diserahkan.'}</p><div class="gate-signal">Sinyal lebih awal: <strong>SPI 0,929 · CPI 0,938</strong><br>Simulasi W16 → evaluasi jadwal dan biaya.</div></div></div>`;
-    }
-    function control(){const t=state.tabs.control;return frame('control',[['gate','Alur bukti & gate penerimaan'],['quality','Mutu & bow tie'],['evm','Sinyal EVM'],['change','Alur change request']],t==='gate'?gate():t==='quality'?detail.quality():t==='evm'?detail.evm():detail.change());}
-    function conclusion(){return frame(null,null,`<div class="closing-story"><div class="closing-verdict"><span class="eyebrow">REKOMENDASI KELOMPOK</span><h3>Lanjut<br><span>bersyarat.</span></h3><p>500 kW IT · 24 minggu<br>USD 4,704 juta investasi awal</p><div class="closing-thanks">Terima kasih.<br><span>Kami siap berdiskusi.</span></div></div><div><div class="closing-prerequisites"><span class="eyebrow">SEBELUM KOMITMEN UTAMA</span><p><strong>Tapak & izin</strong> tersedia · <strong>daya kampus & slot produksi</strong> terkonfirmasi · <strong>antarmuka</strong> dibekukan · <strong>pendapatan & biaya</strong> tervalidasi.</p></div><div class="closing-steps"><div><span>01</span><strong>Lindungi W17</strong><p>Peralatan dan modul siap bersamaan.</p></div><div><span>02</span><strong>Buktikan W24</strong><p>Hasil uji, dokumen, dan penerimaan lengkap.</p></div><div><span>03</span><strong>Evaluasi replikasi</strong><p>Gunakan data kinerja dan lessons learned pilot.</p></div></div><p class="closing-question">Bahan diskusi: <strong>jika satu cabang terlambat, keputusan apa yang paling dahulu perlu bukti?</strong></p><p class="chart-note">Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim</p></div></div>`);}
-    function stop(){if(journeyTimer){clearInterval(journeyTimer);journeyTimer=null;}}
-    function handleClick(target){
-      const el=target.closest('[data-story]');if(!el)return false;
-      const {story:kind,value}=el.dataset;
-      if(kind==='system'&&systems[value])s().system=value;
-      else if(kind==='journey'){stop();s().journey=Math.max(0,Math.min(5,Number(value)));}
-      else if(kind==='rewind'){stop();s().journey=0;}
-      else if(kind==='play'){
-        if(journeyTimer)stop();else{
-          if(s().journey>=5)s().journey=0;
-          journeyTimer=setInterval(()=>{s().journey=Math.min(5,s().journey+1);if(s().journey===5)stop();ctx.refresh(true);ctx.sync();},1900);
+
+    /* SLIDE 8: RISK MATRIX 5x5 & 2 RISIKO KRITIS — Langsung tampil penuh tanpa klik */
+    function risks() {
+      let cells = '';
+      for (let p = 5; p >= 1; p--) {
+        cells += `<div class="heatmap-axis">${p}</div>`;
+        for (let i = 1; i <= 5; i++) {
+          const hits = D.risks.filter(a => a[2] === p && a[3] === i);
+          cells += `<div class="heatmap-cell ${riskClass(p * i)} ${hits.length > 3 ? 'crowded' : ''}" title="Probabilitas ${p}, Dampak ${i}">${hits.map(a => `<span class="risk-point ${a[2] * a[3] >= 17 ? 'selected' : ''}" title="${a[0]} · ${e(a[1])} (Skor ${a[2] * a[3]})">${a[0]}</span>`).join('')}</div>`;
         }
       }
-      else if(kind==='stress')s().stress=Number(value);
-      else if(kind==='finance-case'){const a=financeCases[Number(value)];if(a){state.revenue=a[1];state.capex=a[2];}}
-      else if(kind==='handoff'&&handoffs[value])s().handoff=value;
-      else if(kind==='risk-case'){s().riskCase=value;s().riskAnswer=null;}
-      else if(kind==='risk-answer')s().riskAnswer=Number(value);
-      else if(kind==='gate')s().gates[Number(value)]=!s().gates[Number(value)];
-      ctx.refresh(kind==='play'||kind==='journey'||kind==='rewind');ctx.sync();return true;
+      cells += '<div></div>' + [1, 2, 3, 4, 5].map(v => `<div class="heatmap-axis">${v}</div>`).join('');
+
+      const topRisks = D.risks.slice(0, 2);
+      return frame(`<div class="risk-layout">
+        <div>
+          <div class="subtle-label">RISK MATRIX 5×5 (15 RISIKO · SKOR INHEREN P × I)</div>
+          <div class="heatmap-wrap">
+            <div class="axis-label">PROBABILITAS (P)</div>
+            <div class="heatmap">${cells}</div>
+          </div>
+          <div class="heatmap-footer">DAMPAK (I)</div>
+          <div class="risk-counts">
+            <span><strong>2</strong> kritis (≥17)</span>
+            <span><strong>6</strong> tinggi (10–16)</span>
+            <span><strong>7</strong> sedang (5–9)</span>
+            <span>· 8 risiko teratas = <strong>67,4%</strong> skor</span>
+          </div>
+        </div>
+        <div class="ppt-col-stack">
+          <div class="subtle-label">PRIORITAS UTAMA — 2 RISIKO KRITIS (SKOR 20/25)</div>
+          ${topRisks.map(r => `<div class="ppt-risk-card">
+            <div class="ppt-risk-head"><span class="pill orange">${r[0]} · SKOR ${r[2] * r[3]}/25</span><span class="mono">Pemilik: ${r[4]} · P${r[2]} × I${r[3]}</span></div>
+            <h3>${r[1]}</h3>
+            <p><strong>Pemicu:</strong> ${r[5]}</p>
+            <p><strong>Mitigasi:</strong> ${r[6]}</p>
+          </div>`).join('')}
+          ${callout('<strong>Dampak simulasi keterlambatan 1 minggu di W17:</strong> instalasi geser ke W19 → serah terima menjadi <strong>W25</strong> (sisa cadangan 1 minggu menuju toleransi W26).', 'orange')}
+        </div>
+      </div>`);
     }
+
+    /* SLIDE 9: PENGENDALIAN MUTU, EVM & CHANGE CONTROL — 1 tampilan lengkap */
+    function control() {
+      const gates = [
+        ['PABRIK', 'FAT', 'Inspeksi pabrik & spesifikasi sebelum kirim'],
+        ['W21–W22', 'SAT', 'Verifikasi per sistem: pressure test, flushing & kelistrikan'],
+        ['W23', 'IST + Beban', 'Uji integrasi, N+1 & 100% beban selama 4 jam'],
+        ['W24', 'Serah Terima', 'Punch list kritis ditutup, as-built, manual & pelatihan']
+      ];
+      return frame(`<div class="ppt-control">
+        <div class="ppt-gate-flow">
+          ${gates.map(g => `<div class="ppt-gate-card"><span class="eyebrow">${g[0]}</span><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join('')}
+        </div>
+        <div class="ppt-two-col" style="margin-top:18px">
+          <div class="ppt-panel">
+            <span class="eyebrow">SINYAL EVM · SIMULASI W16 (BAC USD 4.318 RB)</span>
+            <div class="ppt-evm-row">
+              <div><small>SPI (EV/PV)</small><strong class="accent">0,929</strong><span>Sedikit tertinggal</span></div>
+              <div><small>CPI (EV/AC)</small><strong class="accent">0,938</strong><span>Biaya di atas rencana</span></div>
+              <div><small>EAC PROYEKSI</small><strong>4.606 <small>rb</small></strong><span>+287,9 rb di atas BAC</span></div>
+            </div>
+            <p class="chart-note">PV USD 2.100 rb · EV USD 1.950 rb · AC USD 2.080 rb. Ambang &lt;0,95 memicu evaluasi jadwal &amp; biaya.</p>
+          </div>
+          <div class="ppt-panel">
+            <span class="eyebrow">ALUR CHANGE CONTROL (BASELINE PROTECTION)</span>
+            <ol class="ppt-steps">
+              <li><strong>Ajukan &amp; nilai 5 aspek:</strong> lingkup, jadwal, biaya, sumber daya &amp; risiko.</li>
+              <li><strong>Batas wewenang PM:</strong> ≤USD 25 rb dalam anggaran tanpa geser jalur kritis atau mutu/K3.</li>
+              <li><strong>Persetujuan Sponsor/CCB:</strong> wajib bila melewati baseline W24 atau toleransi W26 (mis. skenario W27).</li>
+            </ol>
+          </div>
+        </div>
+      </div>`);
+    }
+
+    /* SLIDE 10: KESIMPULAN & KEPUTUSAN AKHIR */
+    function conclusion() {
+      return frame(`<div class="closing-story">
+        <div class="closing-verdict">
+          <span class="eyebrow">REKOMENDASI KELOMPOK</span>
+          <h3>Lanjut<br><span>bersyarat.</span></h3>
+          <p>500 kW IT · 24 minggu<br>USD 4,704 juta investasi awal · NPV +USD 423 rb</p>
+          <div class="closing-thanks">Terima kasih.<br><span>Kami siap berdiskusi.</span></div>
+        </div>
+        <div>
+          <div class="closing-prerequisites">
+            <span class="eyebrow">PRASYARAT SEBELUM KOMITMEN UTAMA</span>
+            <p><strong>Tapak &amp; izin</strong> tersedia · <strong>daya kampus &amp; slot produksi V3</strong> terkonfirmasi · <strong>antarmuka</strong> dibekukan W7 · <strong>tarif &amp; biaya</strong> tervalidasi.</p>
+          </div>
+          <div class="closing-steps">
+            <div><span>01</span><strong>Lindungi W17</strong><p>Modul V1 dan peralatan M&amp;E V3 wajib siap bersamaan.</p></div>
+            <div><span>02</span><strong>Buktikan W24</strong><p>Lulus SAT, IST 100% beban 4 jam, izin &amp; dokumen lengkap.</p></div>
+            <div><span>03</span><strong>Evaluasi Replikasi</strong><p>Gunakan data kinerja aktual &amp; lessons learned pilot PAB-1.</p></div>
+          </div>
+          <p class="chart-note" style="margin-top:16px">Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
+        </div>
+      </div>`);
+    }
+
     return {
-      renderers:{overview,charter,schedule,budget,finance,resources,risks,control,conclusion},handleClick,
-      beforeRender(index){if(index!==3||state.tabs.schedule!=='journey')stop();},
-      snapshot(){return {...s(),gates:[...s().gates]};},
-      restore(value){if(!value||typeof value!=='object')return;for(const key of ['system','journey','stress','handoff','riskCase','riskAnswer'])if(key in value)s()[key]=value[key];if(Array.isArray(value.gates)&&value.gates.length===3)s().gates=value.gates.map(Boolean);}
+      renderers: {overview, charter, schedule, budget, finance, resources, risks, control, conclusion},
+      handleClick() { return false; },
+      beforeRender() {},
+      snapshot() { return {}; },
+      restore() {}
     };
   }
 };

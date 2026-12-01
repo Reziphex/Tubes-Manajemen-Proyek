@@ -96,7 +96,7 @@
     } else reveal(scope, 0, 10);
 
     // Kartu dan poin muncul berurutan, tanpa mengubah angka atau tata letaknya.
-    const items = scope.querySelectorAll('.overview-item, .stat, .detail-list li, .gate, .wbs-button, .activity-row, .path-box, .convergence, .capex-item, .role-row, .vendor-card, .risk-detail, .why-step, .test-stage, .evm-metric, .change-item, .conclusion-action, .route-step, .system-node, .money-envelope, .finance-case, .handoff-flow > div, .incident-card, .acceptance-check, .closing-steps > div');
+    const items = scope.querySelectorAll('.overview-item, .stat, .detail-list li, .gate, .wbs-button, .activity-row, .path-box, .convergence, .capex-item, .role-row, .vendor-card, .risk-detail, .why-step, .test-stage, .evm-metric, .change-item, .conclusion-action, .route-step, .system-node, .money-envelope, .finance-case, .handoff-flow > div, .incident-card, .acceptance-check, .closing-steps > div, .ppt-hero-card, .ppt-list-row, .ppt-sys-card, .ppt-panel, .ppt-milestones > div, .ppt-kpi-strip > div, .ppt-risk-card, .ppt-gate-card');
     [...items].forEach((el,i) => reveal(el, (detail?45:240)+Math.min(i*65,600), 18));
     scope.querySelectorAll('.big-num, .challenge-value').forEach((el,i) => {
       if (el.classList.contains('donut-label')) return;
