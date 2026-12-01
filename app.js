@@ -132,7 +132,7 @@
   }
   function risks(){
     const t=state.tabs.risks;
-    return `<p class="lede">15 risiko dengan pemilik dan pemicu yang jelas. R01 serta R02 menjadi prioritas pertama.</p><div class="slide-body">${tabs('risks',[['heatmap','Peta risiko'],['fishbone','Fishbone'],['pareto','Pareto'],['whys','5 Whys']])}${pane('risks',t==='heatmap'?heatmap():t==='fishbone'?fishbone():t==='pareto'?pareto():whys())}</div>${foot('Izin dan keselamatan ditangani segera, tanpa menunggu ambang skor.','Laporan §5.1–5.7')}`;
+    return `<p class="lede">15 risiko dengan pemilik dan pemicu yang jelas. R01 serta R02 menjadi prioritas pertama.</p><div class="slide-body">${tabs('risks',[['heatmap','Risk Matrix'],['fishbone','Fishbone'],['pareto','Pareto'],['whys','5 Whys']])}${pane('risks',t==='heatmap'?heatmap():t==='fishbone'?fishbone():t==='pareto'?pareto():whys())}</div>${foot('Izin dan keselamatan ditangani segera, tanpa menunggu ambang skor.','Laporan §5.1–5.7')}`;
   }
   function quality(){
     const tests=[['SEBELUM KIRIM','FAT','Inspeksi di pabrik','Bukti inspeksi pabrik, spesifikasi, dan kesiapan sebelum pengiriman M&E / modul.'],['W21–W22','SAT','Verifikasi per sistem','Pressure test dan flushing, pemeriksaan kelistrikan, serta hasil SAT tiap sistem diterima.'],['W23','IST','Uji integrasi & beban','Uji perpindahan daya, skenario kegagalan, redundansi, serta 100% beban selama empat jam.'],['W24','Handover','Penerimaan lengkap','Punch list kritis ditutup; as-built, manual, pelatihan, dan berita acara serah terima lengkap.']];
