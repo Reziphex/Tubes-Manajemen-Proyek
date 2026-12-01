@@ -260,8 +260,8 @@ table th {
 .cover-monument {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(92px, 14.2vw, 224px);
-  line-height: .84;
+  font-size: clamp(88px, 13vw, 200px);
+  line-height: .9;
   letter-spacing: -.045em;
   color: var(--ink);
   text-align: center;
@@ -269,14 +269,13 @@ table th {
   width: 100%;
   position: relative;
   z-index: 1;
-  transform: translateY(10%);
 }
 
 .editorial-art {
   min-height: 0 !important;
   width: 100%;
-  max-width: 520px;
-  margin-top: -11%;
+  max-width: 460px;
+  margin-top: -3%;
   position: relative;
   z-index: 2;
   display: flex;
