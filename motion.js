@@ -4,9 +4,40 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let preference = 'on';
   try { preference = localStorage.getItem('pab1-motion') || 'on'; } catch (_) {}
-  let active = [], direction = 1, lastSlide = -1;
+  let active = [], cleanups = [], direction = 1, lastSlide = -1;
   const enabled = () => preference !== 'off' && !reduced.matches;
-  const cancel = () => { active.forEach(animation => animation.cancel()); active = []; };
+  const cancel = () => {
+    active.forEach(animation => animation.cancel());
+    active = [];
+    cleanups.forEach(fn => fn());
+    cleanups = [];
+  };
+  function countUp(el, delay = 220, duration = 820) {
+    if (!el) return;
+    const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
+    if (!node) return;
+    const original = node.textContent;
+    const match = original.match(/^([^0-9]*)(\d+(?:[.,]\d+)?)(.*)$/);
+    if (!match) return;
+    const [, prefix, numStr, suffix] = match;
+    const hasComma = numStr.includes(',');
+    const decimals = hasComma ? numStr.split(',')[1].length : (numStr.includes('.') && numStr.split('.')[1].length !== 3 ? numStr.split('.')[1].length : 0);
+    const target = Number(numStr.replace(/\./g, '').replace(',', '.'));
+    if (!Number.isFinite(target) || target === 0) return;
+    const fmt = new Intl.NumberFormat('id-ID', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+    const start = performance.now() + delay;
+    let rafId = 0;
+    const tick = now => {
+      if (now < start) { rafId = requestAnimationFrame(tick); return; }
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = t >= 1 ? original : `${prefix}${fmt.format(target * eased)}${suffix}`;
+      if (t < 1) rafId = requestAnimationFrame(tick);
+    };
+    node.textContent = `${prefix}${fmt.format(0)}${suffix}`;
+    rafId = requestAnimationFrame(tick);
+    cleanups.push(() => { cancelAnimationFrame(rafId); node.textContent = original; });
+  }
   function animate(el, keyframes, options = {}) {
     if (!el || !el.animate) return;
     active.push(el.animate(keyframes, {duration:650, easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards',...options}));
@@ -55,24 +86,26 @@
         {opacity:.65, transform:`translate3d(${direction*32}px,0,0) scale(.992)`},
         {opacity:1, transform:'translate3d(0,0,0) scale(1)'}
       ], {duration:650});
-      reveal(root.querySelector('.slide-top'), 50, 10);
-      reveal(root.querySelector('h2, .cover-title'), 120, 25);
+      reveal(root.querySelector('.slide-top, .editorial-cover-bar'), 50, 10);
+      reveal(root.querySelector('h2, .cover-title, .cover-monument'), 130, 26);
       reveal(root.querySelector('.lede'), 210, 14);
-      reveal(root.querySelector('.cover-art'), 200, 32);
-      reveal(root.querySelector('.cover-bottom'), 380, 15);
-      reveal(root.querySelector('.slide-foot'), 650, 10);
+      reveal(root.querySelector('.cover-art'), 240, 34);
+      root.querySelectorAll('.editorial-metrics-strip > span').forEach((el, i) => reveal(el, 380 + i * 65, 14));
+      reveal(root.querySelector('.cover-bottom'), 480, 15);
+      reveal(root.querySelector('.slide-foot'), 620, 10);
     } else reveal(scope, 0, 10);
 
     // Kartu dan poin muncul berurutan, tanpa mengubah angka atau tata letaknya.
     const items = scope.querySelectorAll('.overview-item, .stat, .detail-list li, .gate, .wbs-button, .activity-row, .path-box, .convergence, .capex-item, .role-row, .vendor-card, .risk-detail, .why-step, .test-stage, .evm-metric, .change-item, .conclusion-action, .route-step, .system-node, .money-envelope, .finance-case, .handoff-flow > div, .incident-card, .acceptance-check, .closing-steps > div');
     [...items].forEach((el,i) => reveal(el, (detail?45:240)+Math.min(i*65,600), 18));
-    scope.querySelectorAll('.big-num').forEach((el,i) => {
+    scope.querySelectorAll('.big-num, .challenge-value').forEach((el,i) => {
       if (el.classList.contains('donut-label')) return;
-      animate(el, [{opacity:.2,transform:'translateY(12px) scale(.92)'},{opacity:1,transform:'translateY(0) scale(1)'}],{delay:250+i*55,duration:850});
+      animate(el, [{opacity:.2,transform:'translateY(12px) scale(.94)'},{opacity:1,transform:'translateY(0) scale(1)'}],{delay:240+i*55,duration:750});
+      countUp(el, 250 + i * 70, 820);
     });
-    root.querySelectorAll('.gantt-bar, .mini-bar > i').forEach((el,i) => {
+    root.querySelectorAll('.gantt-bar, .mini-bar > i, .money-bar > i').forEach((el,i) => {
       el.style.transformOrigin = 'left center';
-      animate(el, [{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {delay:260+Math.min(i*45,500),duration:1050});
+      animate(el, [{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {delay:260+Math.min(i*45,500),duration:1000});
     });
     scope.querySelectorAll('.chart-click rect, .chart-svg:not(.analysis-svg) > rect').forEach((el,i) => {
       el.style.transformBox = 'fill-box';
