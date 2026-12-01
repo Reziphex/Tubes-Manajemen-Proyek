@@ -143,7 +143,7 @@ window.PABStory = {
         <polygon points="55,${y(0)} ${points} 505,${y(0)}" fill="#dce2d2" opacity=".55"/>
         <polyline points="${points}" stroke="#2c3018" stroke-width="2.8" fill="none"/>
         ${cumulative.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === 6 ? 5.5 : 3}" fill="${i === 6 ? '#b9522a' : '#2c3018'}"/><text x="${x(i)}" y="218" text-anchor="middle">T${i}</text>`).join('')}
-        <text x="${x(6) + 9}" y="${y(cumulative[6]) - 11}" style="fill:#b9522a;font-size:10px;font-weight:700">Pulih Th ke-6</text>
+        <text x="${x(6)}" y="${y(cumulative[6]) - 14}" text-anchor="middle" style="fill:#b9522a;font-size:10px;font-weight:700">Pulih Th ke-6</text>
       </svg>`;
 
       const scenarios = [
