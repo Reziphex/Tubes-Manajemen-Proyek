@@ -29,6 +29,11 @@ window.PABStory = {
             <div><strong>24 <small>minggu</small></strong><span>Baseline W24 · 18 Jun 2027</span></div>
             <div><strong>USD 4,704 <small>jt</small></strong><span>Investasi awal (≈ Rp77,62 M)</span></div>
           </div>
+          <div class="ppt-exec-strip">
+            <div><small>NPV (10%)</small><strong>+USD 423,1 rb</strong></div>
+            <div><small>IRR / PBP</small><strong>11,99% · 5,73 th</strong></div>
+            <div><small>KEPUTUSAN</small><strong class="exec-go">Conditional GO</strong></div>
+          </div>
         </div>
         <div class="ppt-list">
           ${items.map(a => `<div class="ppt-list-row"><span class="ppt-num">${a[0]}</span><div><h3>${a[1]}</h3><p>${a[2]}</p></div></div>`).join('')}
@@ -72,6 +77,11 @@ window.PABStory = {
             <div class="gate"><strong>G2 <span class="accent">/ W11</span></strong><p>Desain & antarmuka final</p></div>
             <div class="gate"><strong>G3 <span class="accent">/ W20</span></strong><p>Instalasi siap SAT</p></div>
           </div>
+          <div class="ppt-charter-gov">
+            <div><span class="kicker">SPONSOR</span><strong>${e(D.charterMeta.sponsor)}</strong></div>
+            <div><span class="kicker">PROJECT LEADER &amp; PM</span><strong>${e(D.charterMeta.leader)} · PM Integrasi</strong></div>
+            <div><span class="kicker">STAKEHOLDERS</span><strong>${e(D.charterMeta.stakeholders)}</strong></div>
+          </div>
         </div>
       </div>`);
     }
@@ -84,7 +94,10 @@ window.PABStory = {
             <span><i></i> Jalur kritis (nol float)</span>
             <span><i class="green"></i> Aktivitas dengan float</span>
           </div>
-          <div class="ppt-w17-badge">TITIK TEMU KRITIS: <strong>AKHIR W17</strong> (Modul V1 &amp; M&amp;E V3 wajib siap bersamaan)</div>
+          <div class="ppt-gantt-actions">
+            <div class="ppt-w17-badge">TITIK TEMU KRITIS: <strong>AKHIR W17</strong> (Modul V1 &amp; M&amp;E V3 wajib siap bersamaan)</div>
+            <button class="qa-trigger-btn" data-qa-tab="wbs">Pohon WBS &amp; Dictionary ↗</button>
+          </div>
         </div>
         <div class="gantt-scroll">
           <div class="gantt-table">
@@ -118,6 +131,10 @@ window.PABStory = {
             </div>
           </div>
           ${callout('<strong>≈ Rp77,62 miliar</strong> (kurs asumsi Rp16.500/USD).<br><strong>Puncak Arus Kas B5 (W17–W20): USD 1.493,6 rb</strong> — 34,6% biaya proyek sebelum kontingensi.')}
+          <div class="ppt-tco-strip">
+            <div><span class="kicker">TCO 10-TAHUN (INCL. OPEX &amp; REINVESTASI)</span><strong>USD 9,184 jt <small>(USD 9.184 rb)</small></strong></div>
+            <button class="qa-trigger-btn" data-qa-tab="tco">Detail TCO &amp; Arus Kas B1–B6 ↗</button>
+          </div>
           <p class="chart-note">Jika CAPEX langsung naik +10% (+USD 386 rb), seluruh kontingensi habis; +15% memerlukan tambahan dana yang disetujui.</p>
         </div>
         <div>
@@ -154,9 +171,10 @@ window.PABStory = {
 
       return frame(`<div class="finance-layout">
         <div>
-          <div class="finance-stats">
+          <div class="finance-stats ppt-fin-stats4">
             <div><div class="kicker">NPV DASAR (10%)</div><div class="big-num accent">+423 <small>rb</small></div></div>
             <div><div class="kicker">IRR DASAR</div><div class="big-num">11,99<small>%</small></div></div>
+            <div><div class="kicker">ROI 10-TH</div><div class="big-num">79,76<small>%</small></div></div>
             <div><div class="kicker">PAYBACK</div><div class="big-num">5,73 <small>th</small></div></div>
           </div>
           ${chart}
@@ -173,7 +191,10 @@ window.PABStory = {
             </table>
           </div>
           ${callout('<strong>Implikasi keputusan:</strong> kelayakan sangat sensitif terhadap tarif/utilisasi dan kenaikan CAPEX. Validasi kontrak tenant sebelum komitmen belanja besar.', 'orange')}
-          <p class="chart-note">Model sebelum pajak, tanpa utang, inflasi, atau nilai sisa; listrik diteruskan ke tenant.</p>
+          <div class="ppt-action-row">
+            <p class="chart-note" style="margin-top:0">Model sebelum pajak, tanpa utang, inflasi, atau nilai sisa; listrik diteruskan ke tenant.</p>
+            <button class="qa-trigger-btn" data-qa-tab="finance">Rumus &amp; Tabel Th 0–10 ↗</button>
+          </div>
         </div>
       </div>`);
     }
@@ -210,7 +231,10 @@ window.PABStory = {
               <tbody>${raciRows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="center"><span class="raci-badge ${v === 'A' ? 'a' : v === 'R' ? 'r' : ''}">${v}</span></td>`).join('')}</tr>`).join('')}</tbody>
             </table>
           </div>
-          <div class="raci-explainer"><span><strong>R</strong> Melaksanakan</span><span><strong>A</strong> Akuntabilitas akhir</span><span><strong>C</strong> Dikonsultasikan</span><span><strong>I</strong> Diinformasikan</span><span><strong>SP</strong> Sponsor</span></div>
+          <div class="raci-explainer">
+            <span><strong>R</strong> Melaksanakan</span><span><strong>A</strong> Akuntabilitas akhir</span><span><strong>C</strong> Dikonsultasikan</span><span><strong>I</strong> Diinformasikan</span><span><strong>SP</strong> Sponsor</span>
+            <button class="qa-trigger-btn" data-qa-tab="org" style="margin-left:auto">Org Chart, Levelling &amp; Comm Plan ↗</button>
+          </div>
         </div>
       </div>`);
     }
@@ -241,6 +265,7 @@ window.PABStory = {
             <span><strong>6</strong> tinggi (10–16)</span>
             <span><strong>7</strong> sedang (5–9)</span>
             <span>· 8 risiko teratas = <strong>67,4%</strong> skor</span>
+            <button class="qa-trigger-btn" data-qa-tab="risks" style="margin-left:auto">Full 15-Risk Register ↗</button>
           </div>
         </div>
         <div class="ppt-col-stack">
@@ -270,13 +295,23 @@ window.PABStory = {
         </div>
         <div class="ppt-two-col" style="margin-top:18px">
           <div class="ppt-panel">
-            <span class="eyebrow">SINYAL EVM · SIMULASI W16 (BAC USD 4.318 RB)</span>
+            <div class="ppt-panel-head">
+              <span class="eyebrow">SINYAL EVM · SIMULASI W16 (BAC USD 4.318 RB)</span>
+              <button class="qa-trigger-btn" data-qa-tab="evm">Rumus EVM &amp; Action Plan ↗</button>
+            </div>
             <div class="ppt-evm-row">
-              <div><small>SPI (EV/PV)</small><strong class="accent">0,929</strong><span>Sedikit tertinggal</span></div>
-              <div><small>CPI (EV/AC)</small><strong class="accent">0,938</strong><span>Biaya di atas rencana</span></div>
+              <div><small>SPI (EV/PV)</small><strong class="accent">0,929</strong><span>SV −USD 150 rb</span></div>
+              <div><small>CPI (EV/AC)</small><strong class="accent">0,938</strong><span>CV −USD 130 rb</span></div>
               <div><small>EAC PROYEKSI</small><strong>4.606 <small>rb</small></strong><span>+287,9 rb di atas BAC</span></div>
             </div>
-            <p class="chart-note">PV USD 2.100 rb · EV USD 1.950 rb · AC USD 2.080 rb. Ambang &lt;0,95 memicu evaluasi jadwal &amp; biaya.</p>
+            <div class="ppt-evm-bars" aria-label="Perbandingan PV 2100, EV 1950, dan AC 2080 ribu USD">
+              ${[
+                ['PV', 2100, '#94a088'],
+                ['EV', 1950, '#424c28'],
+                ['AC', 2080, '#b9522a']
+              ].map(b => `<div class="ppt-evm-bar-row"><span class="mono">${b[0]}</span><div class="mini-bar"><i style="width:${(b[1] / 2100 * 100).toFixed(1)}%;background:${b[2]}"></i></div><strong class="mono">${n(b[1])}</strong></div>`).join('')}
+            </div>
+            <p class="chart-note">Ambang SPI/CPI &lt;0,95 memicu evaluasi jadwal &amp; pengendalian biaya.</p>
           </div>
           <div class="ppt-panel">
             <span class="eyebrow">ALUR CHANGE CONTROL (BASELINE PROTECTION)</span>
@@ -309,7 +344,15 @@ window.PABStory = {
             <div><span>02</span><strong>Buktikan W24</strong><p>Lulus SAT, IST 100% beban 4 jam, izin &amp; dokumen lengkap.</p></div>
             <div><span>03</span><strong>Evaluasi Replikasi</strong><p>Gunakan data kinerja aktual &amp; lessons learned pilot PAB-1.</p></div>
           </div>
-          <p class="chart-note" style="margin-top:16px">Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
+          <div class="ppt-checklist-strip">
+            <span>✓ Charter &amp; DoD</span>
+            <span>✓ WBS &amp; Gantt 24 Mgg</span>
+            <span>✓ TCO, NPV, IRR, ROI</span>
+            <span>✓ 6 Peran, 4 Vendor, RACI</span>
+            <span>✓ 15 Risiko &amp; EVM W16</span>
+            <button class="qa-trigger-btn" data-qa-tab="finance" style="margin-left:auto">Buka Bank Bukti Q&amp;A (Q) ↗</button>
+          </div>
+          <p class="chart-note" style="margin-top:12px">Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
         </div>
       </div>`);
     }

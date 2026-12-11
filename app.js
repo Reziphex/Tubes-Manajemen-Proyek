@@ -20,13 +20,15 @@
     chart:'M3 3v18h18M7 16v-4M12 16V7M17 16v-7',people:'M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3M13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0M22 21v-3a4 4 0 0 0-3-3.87M16 2.13a4 4 0 0 1 0 7.75',
     shield:'m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6zM8 12l3 3 5-6',flag:'M4 22V3M4 3c5-4 11 5 16 0v11c-5 5-11-4-16 0',
     check:'m5 12 4 4L19 6',bolt:'m13 2-9 12h7l-1 8L21 9h-8z',server:'M4 3h16v8H4zM4 13h16v8H4zM8 7h.01M8 17h.01M12 7h4M12 17h4',
-    water:'M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13M9 15a3 3 0 0 0 3 3',network:'M12 8V3M4 17v-5h16v5M12 12v5M1 17h6v5H1zM9 17h6v5H9zM17 17h6v5h-6zM9 1h6v6H9z'
+    water:'M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13M9 15a3 3 0 0 0 3 3',network:'M12 8V3M4 17v-5h16v5M12 12v5M1 17h6v5H1zM9 17h6v5H9zM17 17h6v5h-6zM9 1h6v6H9z',
+    book:'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20',
+    printer:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z'
   };
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.spark}"/></svg>`;
   function hydrate(root = document) { $$('[data-icon]', root).forEach(el => {el.innerHTML = icon(el.dataset.icon);}); }
   const initial = Math.min(D.slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1),10) || 1) - 1));
   const presenter = new URLSearchParams(location.search).get('presenter') === '1';
-  const state = {index:initial,tabs:{charter:'scope',schedule:'gantt',budget:'budget',resources:'team',risks:'heatmap',control:'quality'},wbs:2,scenario:0,critical:false,risk:'R01',revenue:0,capex:0,cash:4,cashShift:false,test:0};
+  const state = {index:initial,tabs:{charter:'scope',schedule:'gantt',budget:'budget',resources:'team',risks:'heatmap',control:'quality'},wbs:2,scenario:0,critical:false,risk:'R01',revenue:0,capex:0,cash:4,cashShift:false,test:0,qaTab:'finance',qaRiskFilter:'all',blankMode:null,laser:false};
   let channel, presenterWindow, toastTimeout, timerStarted = null, elapsed = 0, lastRemoteId = '';
   try { channel = new BroadcastChannel('pab1-presentation-' + location.pathname); channel.onmessage = ev => receive(ev.data); } catch (_) { /* Catatan tetap dapat dibuka pada browser tanpa BroadcastChannel. */ }
   const tabs = (group, items) => `<div class="tabs" role="tablist" aria-label="Detail ${e(group)}">${items.map(([value,label]) => `<button class="tab ${state.tabs[group]===value?'active':''}" role="tab" aria-selected="${state.tabs[group]===value}" aria-controls="tab-${group}" id="tab-btn-${group}-${value}" data-tab-group="${group}" data-tab-name="${value}">${label}</button>`).join('')}</div>`;
@@ -203,7 +205,7 @@
   function showInfo(kind){
     if(kind==='help'){
       $('#info-title').textContent='Kendalikan presentasi.';
-      $('#info-content').innerHTML=`<table class="shortcut-table"><tbody>${[['← / Page Up','Slide sebelumnya'],['→ / Spasi / Page Down','Slide berikutnya'],['Home / End','Slide pertama / terakhir'],['N','Buka atau tutup catatan pembicara'],['P','Buka jendela presenter terpisah'],['G','Daftar sepuluh slide'],['F','Masuk atau keluar layar penuh'],['A','Aktifkan atau matikan animasi'],['R','Ulangi animasi pada slide ini'],['Esc','Tutup dialog, catatan, atau mode presentasi']].map(a=>`<tr><td><kbd>${a[0]}</kbd></td><td>${a[1]}</td></tr>`).join('')}</tbody></table><h3>Dua layar saat presentasi</h3><p>Buka jendela presenter dengan <kbd>P</kbd>. Letakkan jendela presenter di laptop dan jendela utama pada proyektor. Navigasi slide disinkronkan di browser yang sama. Timer dimulai lewat tombol jam.</p><p>Pada ponsel, gunakan tombol panah. Grafik dan tabel lebar dapat digeser mendatar. Gunakan tab untuk membuka rincian tanpa menambah jumlah slide.</p><h3>Animasi saat membawakan materi</h3><p>Teks dan kartu muncul berurutan, batang grafik tumbuh, dan garis grafik tergambar saat slide dibuka. Tekan <kbd>R</kbd> untuk mengulang penjelasan visual. Tombol Animasi atau <kbd>A</kbd> mematikan gerakan. Setelan kurangi gerakan pada perangkat dihormati secara otomatis.</p>`;
+      $('#info-content').innerHTML=`<table class="shortcut-table"><tbody>${[['← / Page Up','Slide sebelumnya'],['→ / Spasi / Page Down','Slide berikutnya'],['Home / End','Slide pertama / terakhir'],['Q','Buka Bank Bukti Q&A Dosen (rumus, TCO, WBS, RACI, EVM)'],['N','Buka atau tutup catatan pembicara'],['P','Buka jendela presenter terpisah'],['G','Daftar sepuluh slide'],['L','Aktifkan atau matikan Laser Pointer'],['B / W','Layar gelap (Blackout) / terang (Whiteout) sementara'],['F','Masuk atau keluar layar penuh'],['A','Aktifkan atau matikan animasi'],['R','Ulangi animasi pada slide ini'],['Esc','Tutup dialog, layar kosong, laser, catatan, atau presentasi']].map(a=>`<tr><td><kbd>${a[0]}</kbd></td><td>${a[1]}</td></tr>`).join('')}</tbody></table><h3>Export PDF (Backup Offline Aman)</h3><p>Klik tombol <strong>Export PDF</strong> di kanan atas (atau tekan <kbd>Ctrl+P</kbd>), pilih tujuan <strong>Save as PDF</strong>, orientasi <strong>Landscape</strong>, lalu aktifkan <strong>Background graphics</strong>. Kesepuluh slide dicetak rapi 16:9 tanpa panel navigasi.</p><h3>Dua layar saat presentasi</h3><p>Buka jendela presenter dengan <kbd>P</kbd>. Letakkan jendela presenter di laptop dan jendela utama pada proyektor. Navigasi slide disinkronkan di browser yang sama. Timer dimulai lewat tombol jam.</p><h3>Animasi saat membawakan materi</h3><p>Teks dan kartu muncul berurutan, batang grafik tumbuh, dan garis grafik tergambar saat slide dibuka. Tekan <kbd>R</kbd> untuk mengulang penjelasan visual. Tombol Animasi atau <kbd>A</kbd> mematikan gerakan.</p>`;
     }else{
       $('#info-title').textContent='Sumber, asumsi & istilah.';
       $('#info-content').innerHTML=`<p>Presentasi ini memiliki <strong>10 slide</strong>. Slide pertama memuat nama proyek dan tim, diikuti overview pada slide kedua. Rincian grafik tersedia melalui tab di slide terkait.</p><h3>Bahan yang digunakan</h3><p><strong>Laporan_Tugas_Besar_PAB1_Gantt_Clean.docx</strong>: sumber utama angka, WBS, jadwal, biaya, organisasi, risiko, dan naskah. Nomor bagian sumber tercantum pada setiap slide.</p><p><strong>4B. Tubes Manpro.pptx.pdf</strong>: panduan tugas besar dan lima deliverable. Identitas kelompok mengikuti laporan dan foto yang dilampirkan.</p><h3>Asumsi studi</h3><p>PORTS di Pike County, Ohio adalah konteks studi akademik. Sponsor, tenant, V1–V4, biaya, spesifikasi, tarif, dan tanggal adalah parameter skenario. Baseline serah terima: 18 Juni 2027; batas toleransi: 2 Juli 2027. Kurs Rp16.500/USD merupakan asumsi pelaporan. Model finansial: sebelum pajak, tanpa utang, inflasi, atau nilai sisa.</p><p>EVM W16, pergeseran pembayaran, sensitivitas investasi, dan keterlambatan jadwal adalah <strong>simulasi</strong>. Hipotesis 5 Whys perlu divalidasi. Pembagian pembicara di catatan merupakan usulan.</p><h3>Glosarium singkat</h3><table><tbody>${[['PUE','Daya fasilitas ÷ daya IT.'],['N+1','Satu unit redundan di atas kebutuhan minimum.'],['FAT / SAT / IST','Uji di pabrik / uji per sistem di tapak / uji integrasi.'],['CDU','Coolant distribution unit; unit distribusi pendingin cair.'],['RACI','Melaksanakan / akuntabilitas / dikonsultasikan / diinformasikan.'],['PV / EV / AC','Nilai rencana / nilai anggaran pekerjaan diterima / biaya aktual.'],['B1–B6','Enam periode, masing-masing empat minggu.'],['OPEX proyek / operasi','Biaya pelaksanaan 24 minggu / biaya tahunan setelah serah terima.']].map(a=>`<tr><td><strong>${a[0]}</strong></td><td>${a[1]}</td></tr>`).join('')}</tbody></table><h3>Menjalankan dan mengunggah</h3><p>Semua aset tersedia lokal. Tidak ada API berbayar, pelacak, atau koneksi eksternal yang dibutuhkan saat presentasi. Buka index.html atau jalankan server localhost. GitHub Pages dapat digunakan gratis dengan repositori publik pada GitHub Free. Ikuti panduan pada README.md.</p><p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener noreferrer">Dokumentasi resmi GitHub Pages ↗</a></p>`;
@@ -221,7 +223,204 @@
   function timerTick(){const seconds=Math.floor((elapsed+(timerStarted?Date.now()-timerStarted:0))/1000),time=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('#timer').textContent=time;$('#timer-state').textContent=timerStarted?'Jeda':(elapsed?'Lanjut':'Mulai');$('#timer-btn').classList.toggle('running',!!timerStarted);$('#timer-btn').setAttribute('aria-label',(timerStarted?'Jeda':'Mulai')+' timer '+time);}
   function toggleTimer(){if(timerStarted){elapsed+=Date.now()-timerStarted;timerStarted=null;}else timerStarted=Date.now();timerTick();}
   function updateNPV(){
-    const value=npv();$('#revenue-output').value=(state.revenue>0?'+':'')+state.revenue+'%';$('#capex-output').value='+'+state.capex+'%';$('#npv-value').textContent=(value<0?'−':'+')+n(Math.abs(value));$('#npv-result').className='npv-result '+(value<0?'negative':'positive');$('#npv-status').textContent=value<0?'NPV negatif · evaluasi ulang':'NPV positif · layak bersyarat';$('#npv-status').className='pill '+(value<0?'red':'');
+    const value=npv();
+    if($('#revenue-output'))$('#revenue-output').value=(state.revenue>0?'+':'')+state.revenue+'%';
+    if($('#capex-output'))$('#capex-output').value='+'+state.capex+'%';
+    if($('#npv-value'))$('#npv-value').textContent=(value<0?'−':'+')+n(Math.abs(value));
+    if($('#npv-result'))$('#npv-result').className='npv-result '+(value<0?'negative':'positive');
+    if($('#npv-status')){$('#npv-status').textContent=value<0?'NPV negatif · evaluasi ulang':'NPV positif · layak bersyarat';$('#npv-status').className='pill '+(value<0?'red':'');}
+    if($('#qa-rev-output'))$('#qa-rev-output').value=(state.revenue>0?'+':'')+state.revenue+'%';
+    if($('#qa-capex-output'))$('#qa-capex-output').value='+'+state.capex+'%';
+    if($('#qa-npv-value'))$('#qa-npv-value').textContent=(value<0?'−':'+')+'USD '+n(Math.round(Math.abs(value)/1000),1)+' rb';
+    if($('#qa-npv-box'))$('#qa-npv-box').className='qa-sim-result '+(value<0?'neg':'pos');
+    if($('#qa-npv-status'))$('#qa-npv-status').textContent=value<0?'Evaluasi ulang (NPV < 0)':'Layak bersyarat (NPV > 0)';
+  }
+  const qaDefaultTab=idx=>({3:'wbs',4:'tco',5:'finance',6:'org',7:'risks',8:'evm'}[idx]||'finance');
+  function renderQA(){
+    const qaList=[['finance','Rumus & Tabel Finansial'],['wbs','WBS & Dictionary'],['tco','TCO & Arus Kas B1–B6'],['org','Org Chart, Levelling & Comm'],['risks','Full 15-Risk Register'],['evm','Rumus EVM & Action Plan']];
+    $('#qa-tabs').innerHTML=qaList.map(([k,label])=>`<button class="qa-tab ${state.qaTab===k?'active':''}" role="tab" aria-selected="${state.qaTab===k}" data-qa-switch="${k}">${label}</button>`).join('');
+    const fm=D.financialModel, evmD=D.evmDetail;
+    let body='';
+    if(state.qaTab==='finance'){
+      const simVal=npv();
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="qa-formula-grid">
+            <div class="qa-formula-card"><span class="eyebrow">A. NET PRESENT VALUE (NPV)</span><div class="qa-eq">NPV = −I₀ + Σ CFₜ / (1 + r)ᵗ</div><p>−4.704 + 5.127,06 = <strong class="pos">+USD 423,1 rb</strong> (r = 10%, 10 th)</p></div>
+            <div class="qa-formula-card"><span class="eyebrow">B. INTERNAL RATE OF RETURN (IRR)</span><div class="qa-eq">0 = −I₀ + Σ CFₜ / (1 + IRR)ᵗ</div><p>Diselesaikan numerik → <strong>IRR = 11,99%</strong> (&gt; diskonto 10%)</p></div>
+            <div class="qa-formula-card"><span class="eyebrow">C. RETURN ON INVESTMENT (ROI 10-TH)</span><div class="qa-eq">ROI = (ΣCF − I₀) / I₀ × 100%</div><p>(8.456 − 4.704) / 4.704 × 100% = <strong>79,76%</strong></p></div>
+            <div class="qa-formula-card"><span class="eyebrow">D. SIMPLE PAYBACK PERIOD (PBP)</span><div class="qa-eq">PBP = Th sebelum pulih + |Cum| / CF₆</div><p>5 + (518 / 710) = <strong>5,73 tahun</strong> (≈ 5 th 9 bln)</p></div>
+          </div>
+          <div class="qa-sim-panel">
+            <div class="qa-sim-head"><span class="eyebrow">SIMULASI SENSITIVITAS INTERAKTIF</span><div class="preset-buttons"><button class="preset" data-qa-preset="0,0">Reset dasar</button><button class="preset" data-qa-preset="-5,0">Pend. −5%</button><button class="preset" data-qa-preset="-5,5">Pend. −5% &amp; CAPEX +5%</button></div></div>
+            <div class="qa-sim-sliders">
+              <label>Perubahan pendapatan <output id="qa-rev-output">${state.revenue>0?'+':''}${state.revenue}%</output><input type="range" id="qa-rev-slider" min="-10" max="10" step="1" value="${state.revenue}"></label>
+              <label>Kenaikan CAPEX total <output id="qa-capex-output">+${state.capex}%</output><input type="range" id="qa-capex-slider" min="0" max="10" step="1" value="${state.capex}"></label>
+            </div>
+            <div id="qa-npv-box" class="qa-sim-result ${simVal<0?'neg':'pos'}"><span>NPV Simulasi</span><strong id="qa-npv-value">${simVal<0?'−':'+'}USD ${n(Math.round(Math.abs(simVal)/1000),1)} rb</strong><small id="qa-npv-status">${simVal<0?'Evaluasi ulang (NPV < 0)':'Layak bersyarat (NPV > 0)'}</small></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="subtle-label">PROYEKSI ARUS KAS TAHUN 0–10 (USD RIBU · DISKONTO 10%)</div>
+          <table class="qa-table">
+            <thead><tr><th>Th</th><th>Util.</th><th>Pend.</th><th>OPEX/Reinv</th><th>Net CF</th><th>Cum CF</th><th>PV @10%</th></tr></thead>
+            <tbody>
+              ${fm.rows.map(r=>`<tr><td class="mono">${r.t}</td><td>${r.util}</td><td class="mono">${n(r.rev)}</td><td class="mono">${r.t===0?'—':n(r.opex+r.reinv)}</td><td class="mono ${r.cf<0?'neg':'pos'}">${r.cf>=0?'+':''}${n(r.cf)}</td><td class="mono ${r.cum<0?'neg':'pos'}">${r.cum>=0?'+':''}${n(r.cum)}</td><td class="mono">${n(r.pv,2)}</td></tr>`).join('')}
+              <tr class="qa-total-row"><td colspan="4"><strong>Total t = 1..10 (I₀ = −4.704)</strong></td><td class="mono"><strong>+8.456</strong></td><td class="mono"><strong>+3.752</strong></td><td class="mono"><strong>+5.127,06</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="chart-note">Tarif USD 220/kW/bln × 500 kW × 12 = USD 1.320 rb/th. Tahun 1 utilisasi 80%; Tahun 6 ada reinvestasi USD 180 rb.</p>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='wbs'){
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="subtle-label">STRUKTUR WBS LEVEL 1–2 (7 KELOMPOK UTAMA · 24 MINGGU)</div>
+          <div class="qa-wbs-tree">
+            ${D.wbs.map(w=>`<div class="qa-wbs-node"><div class="qa-wbs-head"><strong>0${w.id}. ${e(w.title)}</strong><span class="mono">${w.weeks} · ${e(w.owner)}</span></div><p>${e(w.description)}</p><div class="qa-wbs-chips">${w.items.map(it=>`<span>${it[0]} ${e(it[1])} (${it[2]})</span>`).join('')}</div></div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="subtle-label">WBS DICTIONARY — CONTOH WORK PACKAGE KRITIS (FORMAT 8A)</div>
+          <div class="qa-dict-list">
+            ${D.wbsDictionary.map(d=>`<div class="qa-dict-card"><div class="qa-dict-id">${e(d.id)} · ${e(d.name)}</div><dl><dt>Scope</dt><dd>${e(d.scope)}</dd><dt>Output</dt><dd>${e(d.output)}</dd><dt>Responsible</dt><dd>${e(d.responsible)}</dd><dt>Acceptance</dt><dd>${e(d.acceptance)}</dd></dl></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='tco'){
+      const tco=fm.tco, maxCash=1600, base=185;
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="subtle-label">TOTAL COST OF OWNERSHIP (TCO) — HORIZON 10 TAHUN</div>
+          <table class="qa-table">
+            <thead><tr><th>Komponen Biaya</th><th>Nilai (USD rb)</th><th>Porsi TCO</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td>CAPEX Langsung (8 paket)</td><td class="mono">${n(tco.capex)}</td><td class="mono">${n(tco.capex/tco.total*100,1)}%</td><td>Modul, daya, pendingin, sipil, fiber, BMS</td></tr>
+              <tr><td>OPEX Proyek (24 minggu)</td><td class="mono">${n(tco.opexProject)}</td><td class="mono">${n(tco.opexProject/tco.total*100,1)}%</td><td>6 peran internal, izin, asuransi, HSE</td></tr>
+              <tr><td>Contingency Reserve (10%)</td><td class="mono">${n(tco.contingency)}</td><td class="mono">${n(tco.contingency/tco.total*100,1)}%</td><td>Cadangan risiko CAPEX (wajib approval)</td></tr>
+              <tr><td>OPEX Operasional (10 th)</td><td class="mono">${n(tco.opexOps10y)}</td><td class="mono">${n(tco.opexOps10y/tco.total*100,1)}%</td><td>10 × USD 430 rb/th (listrik pass-through)</td></tr>
+              <tr><td>Reinvestasi Tahun ke-6</td><td class="mono">${n(tco.reinvestY6)}</td><td class="mono">${n(tco.reinvestY6/tco.total*100,1)}%</td><td>Refresh komponen siklus tengah</td></tr>
+              <tr class="qa-total-row"><td><strong>TOTAL TCO 10 TAHUN</strong></td><td class="mono"><strong>${n(tco.total)}</strong></td><td class="mono"><strong>100%</strong></td><td><strong>USD 9,184 juta (Investasi awal 4,704 jt)</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="callout row-gap"><strong>Sensitivitas Cadangan:</strong> Kenaikan CAPEX langsung +10% (+USD 386 rb) menghabiskan seluruh kontingensi; +15% memerlukan tambahan dana USD 193 rb.</div>
+        </div>
+        <div>
+          <div class="subtle-label">ARUS KAS KONSTRUKSI B1–B6 (USD RIBU · PER 4 MINGGU)</div>
+          <svg class="chart-svg" viewBox="0 0 540 230" role="img" aria-label="Arus kas konstruksi B1 sampai B6 dengan puncak di B5">
+            ${[0,500,1000,1500].map(v=>`<line class="chart-grid" x1="48" y1="${base-v/maxCash*155}" x2="524" y2="${base-v/maxCash*155}"/><text x="38" y="${base-v/maxCash*155+4}" text-anchor="end">${n(v)}</text>`).join('')}
+            ${D.cash.map((v,i)=>{const x=66+i*76,h=v/maxCash*155;return `<rect x="${x}" y="${base-h}" width="44" height="${h}" rx="3" fill="${i===4?'#b9522a':'#94a088'}"/><text x="${x+22}" y="${base-h-7}" text-anchor="middle" class="label-strong">${n(v,1)}</text><text x="${x+22}" y="206" text-anchor="middle">B${i+1}</text><text x="${x+22}" y="220" text-anchor="middle" style="font-size:8px">W${i*4+1}–${i*4+4}</text>`;}).join('')}
+          </svg>
+          <p class="chart-note">Puncak pendanaan terjadi pada <strong>B5 (W17–W20): USD 1.493,6 rb</strong> (34,6% biaya proyek sebelum kontingensi) saat modul &amp; M&amp;E tiba bersamaan.</p>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='org'){
+      const comm=D.commPlan;
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="subtle-label">STRUKTUR ORGANISASI &amp; RESOURCE LOADING (PUNCAK B3: 91,7%)</div>
+          <div class="qa-org-box">
+            <div class="qa-org-top"><strong>Sponsor Proyek</strong><span>Persetujuan charter, dana kontingensi, &amp; serah terima</span></div>
+            <div class="qa-org-mid"><strong>Project Manager (PM · 24 mgg-org)</strong><span>Single point of integration · 6 peran internal &amp; 4 vendor</span></div>
+            <div class="qa-org-grid">
+              ${D.roles.slice(1).map(r=>`<div><strong>${r[0]}</strong><small>${e(r[1])}</small><span>${r[2]} mgg-org</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top:14px">
+            <table class="qa-table">
+              <thead><tr><th>Peran</th><th class="center">B1</th><th class="center">B2</th><th class="center">B3</th><th class="center">B4</th><th class="center">B5</th><th class="center">B6</th></tr></thead>
+              <tbody>
+                ${D.workload.map((row,i)=>`<tr><td><strong>${D.roles[i][0]}</strong></td>${row.map(v=>`<td class="center mono" style="background:${['#f5f6f1','#e6ecdf','#cddcc6','#9bb597','#2c3018'][v]};color:${v===4?'#fff':'#1e2210'}">${v*25}%</td>`).join('')}</tr>`).join('')}
+                <tr class="qa-total-row"><td><strong>TOTAL</strong></td>${[9,18,22,19,20,19].map(v=>`<td class="center mono"><strong>${v}/24</strong></td>`).join('')}</tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="chart-note"><strong>Resource Levelling W18–W20:</strong> ME penuh 100% menangani daya &amp; pendingin paralel; konfirmasi 2 field engineer V3 + dukungan V2.</p>
+        </div>
+        <div>
+          <div class="subtle-label">COMMUNICATION MANAGEMENT PLAN (BAB 9)</div>
+          <div class="callout"><strong>Jalur Komunikasi:</strong> n(n−1)/2 · Tim inti 6 fungsi = <strong>${comm.internalChannels} jalur</strong>; dengan 4 vendor + Sponsor (11 pihak) = <strong>${comm.totalChannels} jalur</strong> → seluruh perubahan baseline terpusat di PM.</div>
+          <div class="table-wrap" style="margin-top:12px">
+            <table class="qa-table">
+              <thead><tr><th>Agenda</th><th>Audiens</th><th>Kanal</th><th>Frekuensi</th><th>PIC</th></tr></thead>
+              <tbody>${comm.matrix.map(m=>`<tr><td><strong>${e(m.agenda)}</strong></td><td>${e(m.audience)}</td><td>${e(m.channel)}</td><td>${e(m.freq)}</td><td class="mono">${e(m.owner)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='risks'){
+      const filter=state.qaRiskFilter;
+      const levelOf=s=>s>=17?'critical':s>=10?'high':'medium';
+      const labelOf=s=>s>=17?'Kritis':s>=10?'Tinggi':'Sedang';
+      const rows=D.risks.filter(r=>filter==='all'||levelOf(r[2]*r[3])===filter);
+      body=`<div class="qa-risk-toolbar">
+        ${[['all','Semua (15)'],['critical','Kritis >=17 (2)'],['high','Tinggi 10–16 (6)'],['medium','Sedang 5–9 (7)']].map(([k,lbl])=>`<button class="preset ${filter===k?'active':''}" data-qa-risk-filter="${k}">${lbl}</button>`).join('')}
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table class="qa-table">
+          <thead><tr><th>ID</th><th>Risiko</th><th class="center">P</th><th class="center">I</th><th class="center">Skor</th><th>Level</th><th>Owner</th><th>Pemicu</th><th>Rencana Mitigasi</th></tr></thead>
+          <tbody>${rows.map(r=>{const sc=r[2]*r[3],lvl=levelOf(sc);return `<tr><td class="mono"><strong>${r[0]}</strong></td><td><strong>${e(r[1])}</strong></td><td class="center mono">${r[2]}</td><td class="center mono">${r[3]}</td><td class="center mono"><strong>${sc}</strong></td><td><span class="ppt-tag ${lvl==='critical'?'neg':lvl==='high'?'warn':'pos'}">${labelOf(sc)}</span></td><td class="mono">${r[4]}</td><td>${e(r[5])}</td><td>${e(r[6])}</td></tr>`;}).join('')}</tbody>
+        </table>
+      </div>`;
+    }else if(state.qaTab==='evm'){
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="qa-formula-grid">
+            <div class="qa-formula-card"><span class="eyebrow">SPI = EV / PV</span><div class="qa-eq">1.950 / 2.100 = <strong class="neg">0,929</strong></div><p>SV = EV − PV = <strong>−USD 150 rb</strong> (tertinggal)</p></div>
+            <div class="qa-formula-card"><span class="eyebrow">CPI = EV / AC</span><div class="qa-eq">1.950 / 2.080 = <strong class="neg">0,938</strong></div><p>CV = EV − AC = <strong>−USD 130 rb</strong> (over budget)</p></div>
+            <div class="qa-formula-card"><span class="eyebrow">EAC = BAC / CPI</span><div class="qa-eq">4.318 / 0,9375 = <strong>USD 4.606 rb</strong></div><p>VAC = BAC − EAC = <strong>−USD 288 rb</strong></p></div>
+            <div class="qa-formula-card"><span class="eyebrow">BATAS CHANGE CONTROL</span><div class="qa-eq">Wewenang PM ≤ <strong>USD 25 rb</strong></div><p>Tanpa geser W24/mutu; geser W26/W27 wajib <strong>Sponsor/CCB</strong></p></div>
+          </div>
+          <div class="qa-evm-chart-box">
+            <div class="subtle-label">PERBANDINGAN PV, EV &amp; AC PADA W16 (USD RIBU · BAC 4.318)</div>
+            ${[['PV (Planned Value)',evmD.pv,'#94a088'],['EV (Earned Value)',evmD.ev,'#424c28'],['AC (Actual Cost)',evmD.ac,'#b9522a']].map(b=>`<div class="qa-evm-row"><span>${b[0]}</span><div class="mini-bar"><i style="width:${b[1]/2100*100}%;background:${b[2]}"></i></div><strong class="mono">${n(b[1])}</strong></div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="subtle-label">CORRECTIVE ACTION PLAN (ATURAN AMBANG &lt; 0,95)</div>
+          <table class="qa-table">
+            <thead><tr><th>Temuan / Issue</th><th>Tindakan Korektif</th><th>PIC</th></tr></thead>
+            <tbody>${evmD.correctiveActions.map(c=>`<tr><td><strong>${e(c.issue)}</strong></td><td>${e(c.action)}</td><td class="mono">${e(c.pic)}</td></tr>`).join('')}</tbody>
+          </table>
+          <div class="callout orange row-gap"><strong>Catatan Akademik:</strong> Simulasi W16 menunjukkan kapan tim harus mengaktifkan evaluasi jadwal &amp; biaya sebelum memasuki gerbang kritis W17 dan commissioning W21–W23.</div>
+        </div>
+      </div>`;
+    }
+    $('#qa-content').innerHTML=body;
+  }
+  function showQA(tab){
+    state.qaTab=tab||qaDefaultTab(state.index);
+    renderQA();
+    const dlg=$('#qa-dialog');
+    if(!dlg.open)dlg.showModal();
+  }
+  function toggleBlank(mode){
+    state.blankMode=state.blankMode===mode?null:mode;
+    const el=$('#screen-blank');
+    el.hidden=!state.blankMode;
+    el.className='screen-blank'+(state.blankMode?' '+state.blankMode:'');
+  }
+  function toggleLaser(force){
+    state.laser=force!==undefined?force:!state.laser;
+    document.body.classList.toggle('laser-active',state.laser);
+    const dot=$('#laser-dot');
+    if(!state.laser)dot.hidden=true;
+    toast(state.laser?'Laser pointer aktif · gerakkan kursor · tekan L / Esc untuk mematikan':'Laser pointer dimatikan');
+  }
+  function preparePrintDeck(){
+    const host=$('#print-deck');
+    if(!host)return;
+    const saved=state.index;
+    host.innerHTML=D.slides.map((s,i)=>{
+      state.index=i;
+      const inner=s.id==='cover'?cover():title(s)+renderers[s.id]();
+      return `<article class="print-slide slide story-slide story-slide-${s.id}${s.id==='cover'?' cover':''}" data-print-slide="${i+1}">${inner}</article>`;
+    }).join('');
+    state.index=saved;
+  }
+  function exportPDF(){
+    preparePrintDeck();
+    window.print();
   }
   function toggleMotion(){window.PABMotion?.toggle();send({type:'motion-setting',enabled:window.PABMotion?.enabled()});}
   function replayMotion(){window.PABMotion?.replay();send({type:'motion-replay'});}
@@ -230,6 +429,7 @@
   hydrate();renderSlide(true);
   if(presenter){document.body.classList.add('presenter-mode');showNotes(true);send({type:'hello'});}
   $('#prev-btn').addEventListener('click',()=>go(state.index-1));$('#next-btn').addEventListener('click',()=>go(state.index+1));
+  $('#qa-btn')?.addEventListener('click',()=>showQA());$('#print-btn')?.addEventListener('click',exportPDF);
   $('#overview-btn').addEventListener('click',showOverview);$('#notes-btn').addEventListener('click',()=>showNotes());$('#close-notes').addEventListener('click',()=>showNotes(false));
   $('#fullscreen-btn').addEventListener('click',toggleFullscreen);$('#present-btn').addEventListener('click',()=>{showNotes(false);document.body.classList.add('presenting');window.PABMotion?.replay();toast('Mode presentasi · ← → slide · R ulang animasi · Esc keluar');});
   $('#motion-toggle').addEventListener('click',toggleMotion);
@@ -240,7 +440,11 @@
   $$('dialog').forEach(d=>d.addEventListener('click',ev=>{if(ev.target===d){const r=d.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)d.close();}}));
   document.addEventListener('click',ev=>{
     if(story.handleClick(ev.target))return;
-    const b=ev.target.closest('[data-goto],[data-chapter],[data-tab-group],[data-wbs],[data-gantt],[data-risk],[data-cash],[data-capex],[data-budget],[data-preset],[data-test]');if(!b)return;
+    const b=ev.target.closest('[data-goto],[data-chapter],[data-tab-group],[data-wbs],[data-gantt],[data-risk],[data-cash],[data-capex],[data-budget],[data-preset],[data-test],[data-qa-tab],[data-qa-switch],[data-qa-preset],[data-qa-risk-filter]');if(!b)return;
+    if(b.dataset.qaTab){showQA(b.dataset.qaTab);return;}
+    if(b.dataset.qaSwitch){state.qaTab=b.dataset.qaSwitch;renderQA();return;}
+    if(b.dataset.qaPreset){[state.revenue,state.capex]=b.dataset.qaPreset.split(',').map(Number);if($('#qa-rev-slider'))$('#qa-rev-slider').value=state.revenue;if($('#qa-capex-slider'))$('#qa-capex-slider').value=state.capex;updateNPV();sync();return;}
+    if(b.dataset.qaRiskFilter){state.qaRiskFilter=b.dataset.qaRiskFilter;renderQA();return;}
     if(b.dataset.goto!==undefined){go(Number(b.dataset.goto));const dialog=b.closest('dialog');if(dialog)dialog.close();}
     else if(b.dataset.chapter!==undefined)go(D.chapters[Number(b.dataset.chapter)].start);
     else if(b.dataset.tabGroup){state.tabs[b.dataset.tabGroup]=b.dataset.tabName;renderSlide(false);sync();$('#tab-btn-'+b.dataset.tabGroup+'-'+b.dataset.tabName)?.focus({preventScroll:true});}
@@ -258,22 +462,34 @@
     if(ev.target.id==='critical-toggle'){state.critical=ev.target.checked;renderSlide(false);}
     if(ev.target.id==='cash-shift'){state.cashShift=ev.target.checked;renderSlide(false);}
   });
-  document.addEventListener('input',ev=>{if(ev.target.id==='revenue-slider'||ev.target.id==='capex-slider'){if(ev.target.id==='revenue-slider')state.revenue=Number(ev.target.value);else state.capex=Number(ev.target.value);updateNPV();}});
-  document.addEventListener('change',ev=>{if(ev.target.id==='revenue-slider'||ev.target.id==='capex-slider')sync();});
+  document.addEventListener('input',ev=>{
+    if(ev.target.id==='revenue-slider'||ev.target.id==='capex-slider'||ev.target.id==='qa-rev-slider'||ev.target.id==='qa-capex-slider'){
+      if(ev.target.id==='revenue-slider'||ev.target.id==='qa-rev-slider')state.revenue=Number(ev.target.value);else state.capex=Number(ev.target.value);
+      updateNPV();
+    }
+  });
+  document.addEventListener('change',ev=>{if(ev.target.id==='revenue-slider'||ev.target.id==='capex-slider'||ev.target.id==='qa-rev-slider'||ev.target.id==='qa-capex-slider')sync();});
+  document.addEventListener('mousemove',ev=>{if(!state.laser)return;const dot=$('#laser-dot');if(!dot)return;dot.hidden=false;dot.style.left=ev.clientX+'px';dot.style.top=ev.clientY+'px';});
+  $('#screen-blank')?.addEventListener('click',()=>toggleBlank(state.blankMode));
+  window.addEventListener('beforeprint',preparePrintDeck);
   document.addEventListener('keydown',ev=>{
     const tag=ev.target.tagName,isForm=['INPUT','TEXTAREA','SELECT'].includes(tag),dialog=$('dialog[open]');
     if(isForm)return;
     if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-cash]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return;}
-    if(dialog)return;
+    if(dialog){if((ev.key==='q'||ev.key==='Q')&&dialog.id==='qa-dialog'){ev.preventDefault();dialog.close();}return;}
     if((ev.key===' '||ev.key==='Enter')&&tag==='BUTTON')return;
     if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
     switch(ev.key){
       case 'ArrowRight':case 'PageDown':case ' ':ev.preventDefault();go(state.index+1);break;
       case 'ArrowLeft':case 'PageUp':ev.preventDefault();go(state.index-1);break;
       case 'Home':ev.preventDefault();go(0);break;case 'End':ev.preventDefault();go(D.slides.length-1);break;
+      case 'q':case 'Q':showQA();break;
+      case 'l':case 'L':toggleLaser();break;
+      case 'b':case 'B':toggleBlank('black');break;
+      case 'w':case 'W':toggleBlank('white');break;
       case 'n':case 'N':showNotes();break;case 'p':case 'P':openPresenter();break;case 'g':case 'G':showOverview();break;case 'f':case 'F':toggleFullscreen();break;
       case 'a':case 'A':toggleMotion();break;case 'r':case 'R':replayMotion();break;
-      case 'Escape':if(document.body.classList.contains('with-notes')&&!presenter)showNotes(false);else document.body.classList.remove('presenting');break;
+      case 'Escape':if(state.blankMode)toggleBlank(state.blankMode);else if(state.laser)toggleLaser(false);else if(document.body.classList.contains('with-notes')&&!presenter)showNotes(false);else document.body.classList.remove('presenting');break;
     }
   });
   window.addEventListener('hashchange',()=>{if(!/^#[0-9]+$/.test(location.hash))return;const index=(parseInt(location.hash.slice(1),10)||1)-1;if(index!==state.index)go(index);});

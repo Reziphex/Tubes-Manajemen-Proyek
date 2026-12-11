@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="./styles.css?v=6">
-  <link rel="stylesheet" href="./motion.css?v=6">
-  <link rel="stylesheet" href="./story.css?v=6">
-  <link rel="stylesheet" href="./editorial.css?v=6">
-  <script src="./content.js?v=6" defer></script>
-  <script src="./motion.js?v=6" defer></script>
-  <script src="./story.js?v=6" defer></script>
-  <script src="./app.js?v=6" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./motion.css?v=7">
+  <link rel="stylesheet" href="./story.css?v=7">
+  <link rel="stylesheet" href="./editorial.css?v=7">
+  <script src="./content.js?v=7" defer></script>
+  <script src="./motion.js?v=7" defer></script>
+  <script src="./story.js?v=7" defer></script>
+  <script src="./app.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#slide">Lewati ke slide</a>
@@ -26,8 +26,10 @@
       <a class="brand" href="#1" aria-label="Kembali ke sampul"><span class="brand-mark">P<span>1</span></span><span>PAB-1<span class="brand-sub">PROJECT PRESENTATION</span></span></a>
       <div class="topbar-title">Manajemen Proyek <span>/</span> 2026–2027</div>
       <div class="toolbar">
+        <button class="tool-button" id="qa-btn" title="Bank Bukti Q&A Dosen (Q)"><span data-icon="book"></span><span class="button-label">Bukti Q&amp;A</span></button>
         <button class="tool-button" id="overview-btn" title="Daftar slide (G)"><span data-icon="grid"></span><span class="button-label">Daftar slide</span></button>
         <button class="tool-button" id="notes-btn" title="Catatan pembicara (N)" aria-pressed="false"><span data-icon="notes"></span><span class="button-label">Catatan</span></button>
+        <button class="tool-button" id="print-btn" title="Cetak / Simpan semua 10 slide sebagai PDF"><span data-icon="printer"></span><span class="button-label">Export PDF</span></button>
         <button class="tool-button icon-only" id="fullscreen-btn" title="Layar penuh (F)" aria-label="Layar penuh"><span data-icon="expand"></span></button>
         <button class="primary-button" id="present-btn"><span data-icon="play"></span><span>Presentasikan</span></button>
       </div>
@@ -56,11 +58,15 @@
         <div class="progress-track" id="progress-track" role="group" aria-label="Pilih slide"></div>
         <div class="control-right"><button class="motion-button" id="motion-toggle" title="Animasi aktif (A)" aria-label="Matikan animasi" aria-pressed="true"><span data-icon="spark"></span><span class="motion-label">Animasi</span><span class="motion-state">On</span></button><button class="timer-button" id="timer-btn" title="Mulai atau jeda timer"><span data-icon="clock"></span><time id="timer">00:00</time><span class="timer-state" id="timer-state">Mulai</span></button><button class="icon-button" id="reset-timer" title="Reset timer" aria-label="Reset timer"><span data-icon="reset"></span></button><button class="icon-button exit-present" id="exit-present" title="Keluar presentasi (Esc)" aria-label="Keluar presentasi"><span data-icon="shrink"></span></button><div class="nav-arrows"><button class="arrow-button" id="prev-btn" title="Slide sebelumnya (←)" aria-label="Slide sebelumnya"><span data-icon="left"></span></button><button class="arrow-button next" id="next-btn" title="Slide berikutnya (→)" aria-label="Slide berikutnya"><span data-icon="right"></span></button></div></div>
       </footer>
-      <div class="under-deck"><button class="text-button" id="source-btn">Sumber & asumsi <span data-icon="external"></span></button><span><kbd>←</kbd> <kbd>→</kbd> slide <span class="hint-dot">·</span> <kbd>N</kbd> catatan <span class="hint-dot">·</span> <kbd>R</kbd> ulang animasi</span></div>
+      <div class="under-deck"><button class="text-button" id="source-btn">Sumber & asumsi <span data-icon="external"></span></button><span><kbd>←</kbd> <kbd>→</kbd> slide <span class="hint-dot">·</span> <kbd>Q</kbd> bukti Q&amp;A <span class="hint-dot">·</span> <kbd>L</kbd> laser <span class="hint-dot">·</span> <kbd>N</kbd> catatan</span></div>
     </main>
   </div>
   <dialog id="overview-dialog" class="overview-dialog"><div class="dialog-heading"><div><span class="eyebrow">PETA PRESENTASI</span><h2>Pilih bagian cerita.</h2></div><button class="icon-button" data-close-dialog aria-label="Tutup daftar slide"><span data-icon="close"></span></button></div><div id="overview-grid" class="overview-grid"></div></dialog>
+  <dialog id="qa-dialog" class="qa-dialog"><div class="dialog-heading"><div><span class="eyebrow">BANK BUKTI &amp; REFERENSI TANYA JAWAB</span><h2>Detail teknis, rumus, dan tabel pendukung.</h2></div><button class="icon-button" data-close-dialog aria-label="Tutup bank bukti"><span data-icon="close"></span></button></div><div id="qa-tabs" class="qa-tabs" role="tablist"></div><div id="qa-content" class="qa-content"></div></dialog>
   <dialog id="info-dialog" class="info-dialog"><div class="dialog-heading"><h2 id="info-title"></h2><button class="icon-button" data-close-dialog aria-label="Tutup"><span data-icon="close"></span></button></div><div id="info-content"></div></dialog>
+  <div id="screen-blank" class="screen-blank" hidden><span class="screen-blank-hint">Tekan B, W, atau Esc untuk kembali ke slide</span></div>
+  <div id="laser-dot" class="laser-dot" hidden aria-hidden="true"></div>
+  <section id="print-deck" class="print-deck" aria-hidden="true"></section>
   <div id="live-status" class="sr-only" aria-live="polite"></div>
   <div id="toast" class="toast" role="status" hidden></div>
   <noscript><div class="noscript">Aktifkan JavaScript untuk membuka presentasi interaktif PAB-1.</div></noscript>
