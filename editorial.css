@@ -1180,7 +1180,577 @@ table th {
   .ppt-gate-flow,
   .ppt-sys-grid,
   .ppt-kpi-strip,
-  .ppt-evm-row {
+  .ppt-evm-row,
+  .ppt-fin-stats4,
+  .qa-grid-2,
+  .qa-formula-grid,
+  .qa-sim-sliders,
+  .qa-org-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   UPGRADE 8A & PRESENTASI AMAN (KPI Eksekutif, Charter Gov, EVM Bars, Q&A, PDF)
+   ========================================================================== */
+.ppt-exec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #434a2d;
+}
+.ppt-exec-strip small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: #bcc5ae;
+  letter-spacing: .06em;
+}
+.ppt-exec-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--white);
+  margin-top: 2px;
+}
+.ppt-exec-strip .exec-go {
+  color: #e8966e;
+}
+
+.ppt-charter-gov {
+  display: grid;
+  gap: 5px;
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 12px;
+}
+.ppt-charter-gov > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 10px;
+}
+.ppt-charter-gov strong {
+  color: var(--ink-deep);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.story-slide-charter .ppt-col-stack {
+  gap: 13px;
+}
+.story-slide-charter .gate-row {
+  margin-top: 8px;
+}
+
+.ppt-gantt-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ppt-tco-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: 4px;
+}
+.ppt-tco-strip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink-deep);
+  margin-top: 2px;
+}
+.ppt-tco-strip strong small {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ppt-fin-stats4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ppt-fin-stats4 .big-num {
+  font-size: 25px;
+}
+
+.ppt-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ppt-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ppt-evm-bars {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.ppt-evm-bar-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  font-size: 10px;
+}
+.ppt-evm-bar-row .mini-bar,
+.qa-evm-row .mini-bar {
+  grid-column: auto;
+  height: 7px;
+}
+.ppt-evm-bar-row strong {
+  text-align: right;
+  color: var(--ink-deep);
+}
+
+.ppt-checklist-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--green);
+}
+
+.qa-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #c9d0bf;
+  border-radius: 3px;
+  padding: 5px 9px;
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+.qa-trigger-btn:hover {
+  border-color: var(--orange);
+  background: var(--orange-light);
+  color: #8f3b1b;
+}
+
+/* Dialog Bank Bukti Q&A Dosen */
+.qa-dialog {
+  width: min(1120px, 95vw);
+  max-height: 88dvh;
+  padding: 26px 28px;
+}
+.qa-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.qa-tab {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+}
+.qa-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+}
+.qa-tab:hover:not(.active) {
+  border-color: var(--orange);
+  color: var(--ink);
+}
+.qa-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.qa-formula-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.qa-formula-card {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 11px 13px;
+}
+.qa-formula-card .eyebrow {
+  font-size: 8.5px;
+  color: var(--orange);
+  display: block;
+}
+.qa-eq {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-deep);
+  margin: 6px 0 4px;
+}
+.qa-formula-card p {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.qa-formula-card .pos,
+.qa-table .pos { color: var(--green); }
+.qa-formula-card .neg,
+.qa-table .neg { color: var(--red); }
+
+.qa-sim-panel {
+  margin-top: 12px;
+  background: #eef1e8;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 13px 14px;
+}
+.qa-sim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.qa-sim-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.qa-sim-sliders label {
+  display: grid;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--ink);
+}
+.qa-sim-sliders output {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--orange);
+}
+.qa-sim-sliders input[type=range] {
+  width: 100%;
+  accent-color: var(--green);
+}
+.qa-sim-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #d5ddcd;
+}
+.qa-sim-result strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.qa-sim-result.pos strong { color: var(--green); }
+.qa-sim-result.neg strong { color: var(--red); }
+
+.qa-table th,
+.qa-table td {
+  padding: 7px 6px;
+  font-size: 10px;
+}
+.qa-total-row td {
+  background: #f5f6f1;
+  border-top: 2px solid var(--ink);
+}
+
+.qa-wbs-tree {
+  display: grid;
+  gap: 9px;
+}
+.qa-wbs-node {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.qa-wbs-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.qa-wbs-head .mono {
+  font-size: 9.5px;
+  color: var(--orange);
+}
+.qa-wbs-node p {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin: 3px 0 6px;
+}
+.qa-wbs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.qa-wbs-chips span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 6px;
+}
+
+.qa-dict-list {
+  display: grid;
+  gap: 10px;
+}
+.qa-dict-card {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+  padding: 11px 13px;
+}
+.qa-dict-id {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-deep);
+  margin-bottom: 6px;
+}
+.qa-dict-card dl {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 10.5px;
+}
+.qa-dict-card dt {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.qa-dict-card dd {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.qa-org-box {
+  display: grid;
+  gap: 8px;
+}
+.qa-org-top,
+.qa-org-mid {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 4px;
+  padding: 9px 12px;
+  text-align: center;
+}
+.qa-org-mid {
+  background: var(--green);
+}
+.qa-org-top strong,
+.qa-org-mid strong {
+  display: block;
+  font-size: 12px;
+}
+.qa-org-top span,
+.qa-org-mid span {
+  font-size: 9.5px;
+  color: #d6dccb;
+}
+.qa-org-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.qa-org-grid > div {
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--orange);
+  border-radius: 4px;
+  padding: 7px 6px;
+  text-align: center;
+}
+.qa-org-grid strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-deep);
+}
+.qa-org-grid small {
+  display: block;
+  font-size: 8.5px;
+  color: var(--muted);
+  margin: 3px 0;
+  line-height: 1.3;
+}
+.qa-org-grid span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--orange);
+}
+
+.qa-risk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qa-risk-toolbar .preset.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.qa-evm-chart-box {
+  margin-top: 12px;
+  background: #f5f6f1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+.qa-evm-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 10.5px;
+  margin-top: 8px;
+}
+.qa-evm-row strong {
+  text-align: right;
+}
+
+/* Alat Presentasi Aman: Blackout / Whiteout & Laser Pointer */
+.screen-blank {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  cursor: pointer;
+}
+.screen-blank.black {
+  background: #14160d;
+  color: #666b5e;
+}
+.screen-blank.white {
+  background: #fafbf8;
+  color: #9da492;
+}
+.screen-blank-hint {
+  position: fixed;
+  bottom: 18px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: .55;
+}
+
+.laser-dot {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #df4d24;
+  box-shadow: 0 0 0 4px #df4d2438, 0 0 18px #df4d24aa;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9995;
+}
+.laser-active .slide,
+.laser-active .slide * {
+  cursor: none !important;
+}
+
+/* Export PDF 16:9 Landscape Bersih */
+.print-deck {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  html, body {
+    background: var(--white) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .app-shell,
+  dialog,
+  .toast,
+  .screen-blank,
+  .laser-dot,
+  .qa-trigger-btn {
+    display: none !important;
+  }
+  .print-deck {
+    display: block !important;
+  }
+  .print-slide {
+    width: 13.333in !important;
+    height: 7.5in !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0.42in 0.56in 0.36in !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    background: var(--white) !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .print-slide.cover {
+    background: var(--paper) !important;
+  }
+  .print-slide,
+  .print-slide * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
   }
 }

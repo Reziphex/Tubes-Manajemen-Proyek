@@ -121,13 +121,20 @@ Naskah juga tersedia di `NASKAH_PRESENTASI.md`. Pembagian pembicara merupakan us
 | Panah kanan / Spasi / Page Down | Slide berikutnya |
 | Panah kiri / Page Up | Slide sebelumnya |
 | Home / End | Slide pertama / terakhir |
+| Q | Buka Bank Bukti Q&A Dosen (rumus, TCO, WBS Dictionary, Org Chart, Comm Plan, 15 Risiko, EVM) |
+| L | Aktifkan atau matikan Laser Pointer |
+| B / W | Layar gelap (Blackout) / terang (Whiteout) sementara |
 | N | Buka/tutup catatan |
 | P | Jendela presenter |
 | G | Daftar sepuluh slide |
 | F | Layar penuh |
 | A | Aktifkan/matikan animasi |
 | R | Putar ulang animasi slide ini |
-| Esc | Tutup dialog, catatan, atau mode presentasi |
+| Esc | Tutup dialog, layar kosong, laser, catatan, atau mode presentasi |
+
+### Export PDF (Backup Offline 16:9)
+
+Klik tombol **Export PDF** di toolbar kanan atas (atau tekan `Ctrl+P`), pilih **Save as PDF**, orientasi **Landscape**, lalu aktifkan **Background graphics**. Seluruh 10 slide dicetak dalam ukuran 16:9 tanpa panel navigasi.
 
 Pintasan perpindahan slide tidak mengambil alih saat slider atau pilihan skenario sedang digunakan. Pada ponsel gunakan tombol panah; geser tabel/Gantt mendatar jika lebih lebar dari layar.
 

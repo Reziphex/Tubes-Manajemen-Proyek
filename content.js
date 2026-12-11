@@ -104,7 +104,7 @@ window.PAB = {
         "Lima deliverable tugas besar tetap terhubung di sepanjang cerita: charter menjawab apa dan mengapa, WBS serta Gantt menjawab kapan, analisis biaya menjawab berapa dan layakkah, RACI menjawab siapa, dan risk management menjawab apa yang dapat mengganggu.",
         "Patokannya adalah 500 kilowatt IT, 24 minggu, dan investasi awal 4,704 juta dolar. Pada akhir presentasi kita akan menilai kapan rencana ini pantas dilanjutkan."
       ],
-      "cue": "Ikuti jalur visual dari kiri ke kanan. Pilihan di peta dapat digunakan untuk kembali ke materi saat diskusi.",
+      "cue": "Ikuti jalur visual dari kiri ke kanan. Tekan G untuk daftar slide atau Q untuk Bank Bukti Q&A saat diskusi.",
       "hook": "Yang harus selesai bersama: fasilitas, pendanaan, orang, dan bukti uji.",
       "bridge": "Pertama, tentukan fasilitas seperti apa yang benar-benar kita serahkan."
     },
@@ -121,7 +121,7 @@ window.PAB = {
         "Klik salah satu sistem untuk melihat fungsi, pemilik, dan bukti penerimaannya. Redundansi N+1 pada UPS serta pompa/CDU harus dibuktikan melalui pengujian. Target PUE desain 1,25 mengindikasikan kebutuhan daya fasilitas sekitar 625 kilowatt pada beban IT 500 kilowatt.",
         "Batas berhasilnya mencakup uji beban penuh empat jam, izin lengkap, penutupan punch list kritis, dokumen as-built, dan pelatihan. Jalan akses, tapak, daya kampus, serta izin bertahap merupakan prasyarat yang harus dikonfirmasi."
       ],
-      "cue": "Pilih Daya, Pendingin, lalu Fiber untuk menjelaskan hubungan fungsi dan bukti. Detail charter tersedia pada tab target.",
+      "cue": "Jelaskan 4 sistem terintegrasi, bukti penerimaan (DoD), serta struktur otorisasi Charter. Tekan Q untuk detail WBS.",
       "hook": "Satu sistem belum siap, fasilitas belum siap diterima.",
       "bridge": "Setelah hasilnya jelas, kita susun urutan agar semua sistem siap tepat waktu."
     },
@@ -138,7 +138,7 @@ window.PAB = {
         "Instalasi dimulai W18 sampai W20, SAT W21 sampai W22, IST serta inspeksi akhir W23, dan serah terima W24 atau 18 Juni 2027. Putar alur untuk melihat hubungan tersebut secara bertahap.",
         "W26 adalah toleransi dengan persetujuan. Jika M&E terlambat satu minggu, serah terima menjadi W25. Jika M&E terlambat satu minggu dan modul dua minggu, keterlambatan paralel ditentukan cabang terlama. Tetapi tambahan durasi IST sesudah konvergensi menambah keterlambatan berikutnya."
       ],
-      "cue": "Putar alur lalu berhenti di W17. Gunakan tab Simulasi untuk membuktikan perbedaan keterlambatan paralel dan berurutan.",
+      "cue": "Sorot titik temu W17 dan cadangan 2 minggu ke W26. Buka 'Pohon WBS & Dictionary' atau tekan Q untuk detail paket kerja.",
       "hook": "Mengapa pekerjaan paralel tetap memiliki satu titik tunggu?",
       "bridge": "Ketika urutan pekerjaan sudah terlihat, kapan dan untuk apa uang harus tersedia?"
     },
@@ -155,7 +155,7 @@ window.PAB = {
         "Sekarang uji cadangan: kenaikan CAPEX langsung 5 persen memerlukan 193 ribu dolar; kenaikan 10 persen menghabiskan seluruh kontingensi; kenaikan 15 persen menimbulkan kekurangan 193 ribu dolar dengan OPEX proyek tetap.",
         "Arus kas juga penting. Kebutuhan terbesar terjadi pada B5, yaitu W17 sampai W20, sebesar 1,4936 juta dolar. Dana harus siap saat peralatan tiba dan pembayaran konstruksi jatuh tempo. B1 sampai B6 adalah periode empat minggu, bukan bulan kalender."
       ],
-      "cue": "Pilih +5%, +10%, lalu +15% untuk menunjukkan batas cadangan. Buka Arus kas untuk menghubungkannya dengan W17.",
+      "cue": "Hubungkan top 3 CAPEX (69,9%) dengan puncak arus kas B5 (W17–W20). Tekan Q untuk rincian TCO 10 tahun dan grafik kas B1–B6.",
       "hook": "Anggaran total cukup belum berarti dana tersedia saat dibutuhkan.",
       "bridge": "Biaya membangun sudah dihitung. Apakah operasi fasilitas dapat mengembalikannya?"
     },
@@ -172,7 +172,7 @@ window.PAB = {
         "Sekarang kita ubah ceritanya. Ketika pendapatan turun 5 persen dengan CAPEX tetap, NPV masih positif sekitar 29,5 ribu dolar. Jika CAPEX total juga naik 5 persen, NPV menjadi negatif sekitar 182,8 ribu dolar. Kelayakan dapat berubah karena dua asumsi bergerak bersama.",
         "Kesimpulannya adalah lanjut bersyarat: validasi kapasitas berbayar, tarif, OPEX, dan CAPEX sebelum komitmen besar. Model ini sebelum pajak, tanpa utang, inflasi, atau nilai sisa; listrik diteruskan ke tenant."
       ],
-      "cue": "Tampilkan tiga skenario berurutan. Tanyakan kepada audiens apakah skenario gabungan masih layak, lalu tampilkan NPV.",
+      "cue": "Tampilkan baseline NPV, IRR, ROI, Payback dan 3 skenario uji sensitivitas. Tekan Q untuk rumus lengkap, tabel Th 0–10, dan slider simulasi.",
       "hook": "NPV positif harus dibaca bersama ketahanan terhadap perubahan.",
       "bridge": "Rencana yang layak masih membutuhkan orang yang tepat untuk menjalankannya."
     },
@@ -189,7 +189,7 @@ window.PAB = {
         "Pilih paket kerja lain untuk melihat perpindahan akuntabilitas. Charter dan serah terima memiliki A pada sponsor; pondasi serta pemasangan modul pada CM; fiber pada NW.",
         "Beban puncak tim terjadi pada B3: 22 dari 24 minggu-orang atau 91,7 persen. Pada W18 sampai W20, ME penuh dan harus menangani daya serta pendingin paralel. Dukungan engineer V3 dan V2 harus dikonfirmasi; sisa kapasitas NW tidak otomatis menggantikan keahlian M&E."
       ],
-      "cue": "Mulai pada paket Instalasi. Tunjukkan R dan A, lalu buka kapasitas untuk menghubungkan orang dengan titik W17–W20.",
+      "cue": "Tunjukkan matriks RACI (1 A per baris) dan puncak beban B3 (91,7%). Tekan Q untuk Org Chart, Resource Levelling, dan Comm Plan.",
       "hook": "Satu hasil punya satu A, meskipun pelaksananya lebih dari satu.",
       "bridge": "Tim dan tanggung jawab sudah ditetapkan. Sekarang kita uji ketika jadwal terganggu."
     },
@@ -206,7 +206,7 @@ window.PAB = {
         "Kasus kedua adalah izin pondasi baru tersedia pada awal W14. Pekerjaan yang memerlukan izin harus ditahan. Berdasarkan simulasi, serah terima juga bergeser ke W25. Jadwal tidak dapat dipulihkan dengan mengabaikan izin.",
         "Dua risiko ini memiliki skor inheren tertinggi, masing-masing 20. Peta, fishbone, Pareto, dan 5 Whys membantu menjelaskan prioritas serta akar sebab. Skenario dan hipotesis harus ditindaklanjuti dengan bukti."
       ],
-      "cue": "Minta audiens memilih respons awal. Buka dampak dan keputusan; bandingkan R01 dengan R02.",
+      "cue": "Fokus pada R01 & R02 (skor 20/25) serta simulasi geser W25. Tekan Q untuk Full 15-Risk Register beserta filter level.",
       "hook": "Ini simulasi dari laporan, bukan kejadian aktual.",
       "bridge": "Jadwal yang dipulihkan tetap harus melewati bukti mutu sebelum serah terima."
     },
@@ -223,7 +223,7 @@ window.PAB = {
         "Pengendalian juga dimulai sebelum commissioning. Simulasi EVM W16 memberi SPI 0,929 dan CPI 0,938, keduanya di bawah ambang 0,95. Artinya tim perlu memeriksa nilai pekerjaan, biaya, sisa durasi, dan rencana koreksi.",
         "Jika perubahan memengaruhi baseline, dampak pada lingkup, jadwal, biaya, sumber daya, dan risiko harus dinilai bersama. Skenario W27 memerlukan keputusan sponsor. Setelah disetujui, seluruh dokumen terkait diperbarui."
       ],
-      "cue": "Tunjukkan status belum siap, kemudian lengkapi tiga bukti simulasi. EVM dan change request tersedia untuk penjelasan lanjutan.",
+      "cue": "Jelaskan alur FAT–SAT–IST, sinyal EVM W16 (SPI 0,929 · CPI 0,938), dan batas wewenang PM. Tekan Q untuk rumus EVM & Corrective Action.",
       "hook": "Tanggal selesai mengikuti hasil uji dan penerimaan yang dipersyaratkan.",
       "bridge": "Dengan bukti tersebut, kita kembali ke keputusan awal: layak dilanjutkan atau belum?"
     },
@@ -240,7 +240,7 @@ window.PAB = {
         "Selama pelaksanaan, lindungi titik temu W17. Pada W24, penerimaan harus didukung hasil uji dan dokumen. Replikasi baru dipertimbangkan setelah data kinerja dan lessons learned pilot diterima sponsor.",
         "Demikian presentasi kami. Terima kasih. Kami siap berdiskusi mengenai jalur kritis, anggaran, kelayakan, dan pilihan respons ketika asumsi berubah."
       ],
-      "cue": "Tutup dengan tiga kalimat W17, W24, dan replikasi. Gunakan G untuk kembali ke materi saat tanya jawab.",
+      "cue": "Tutup dengan tiga fokus W17, W24, dan replikasi. Gunakan Q untuk membuka Bank Bukti Q&A Dosen atau G untuk lompat ke slide.",
       "hook": "Lindungi W17. Buktikan kesiapan W24. Replikasi setelah evaluasi.",
       "bridge": "Terima kasih. Mari berdiskusi tentang asumsi dan keputusan proyek ini."
     }
@@ -875,5 +875,140 @@ window.PAB = {
       "Area belum mendapat clearance.",
       "Survei dan clearance tertulis sebelum mobilisasi."
     ]
-  ]
+  ],
+  "charterMeta": {
+    "sponsor": "Sponsor Proyek (Manajemen Kampus / Pemilik Investasi)",
+    "leader": "Project Leader (Perwakilan Operasi & Fasilitas)",
+    "pm": "Project Manager (PM — Integrasi Baseline)",
+    "stakeholders": "Tim internal (6 fungsi, 107 mgg-org), 4 vendor (V1 EPC, V2 Konsultan, V3 M&E, V4 Fiber), Tenant AI, Otoritas Izin"
+  },
+  "wbsDictionary": [
+    {
+      "id": "WBS 3.4",
+      "name": "Fabrikasi & Kirim Peralatan M&E (V3)",
+      "scope": "Switchgear, UPS N+1, PDU, genset 1.000 kVA, CDU, pompa N+1 & chiller kapasitas 500 kW IT.",
+      "output": "Seluruh unit M&E lulus uji pabrik (FAT) dan tiba di tapak paling lambat akhir W17.",
+      "responsible": "ME (Accountable) · V3 (Responsible) · PC",
+      "acceptance": "Sertifikat FAT ditandatangani, bukti slot pengiriman, tanpa temuan kritis."
+    },
+    {
+      "id": "WBS 5.1–5.3",
+      "name": "Instalasi Fasilitas Terintegrasi (W18–W20)",
+      "scope": "Integrasi daya, loop pendingin cair, dua rute fiber, keamanan fisik, dan BMS/DCIM pada modul prefab.",
+      "output": "Empat sistem terpasang dan terkoneksi penuh siap memasuki fase pengujian tapak.",
+      "responsible": "ME (Accountable) · V1, V3, V4 (Responsible) · CM",
+      "acceptance": "Checklist pre-commissioning lengkap, physical diversity fiber terukur, clearance HSE aktif."
+    },
+    {
+      "id": "WBS 6.1–6.2",
+      "name": "SAT, IST & Uji Beban Penuh 100% (W21–W23)",
+      "scope": "Pengujian per sistem (SAT), perpindahan daya N+1, serta Integrated System Test dengan load bank 500 kW selama 4 jam.",
+      "output": "Berita acara kelulusan uji sistem, verifikasi PUE desain <= 1,25, dan penutupan punch list kritis.",
+      "responsible": "ME (Accountable) · V2, V3 (Responsible) · HSE",
+      "acceptance": "Nol kegagalan selama 4 jam beban penuh, seluruh temuan kritis tertutup sebelum W24."
+    }
+  ],
+  "financialModel": {
+    "i0": 4704,
+    "fullRev": 1320,
+    "opexOp": 430,
+    "reinvestY6": 180,
+    "discountRate": 0.1,
+    "horizon": 10,
+    "npv": 423.06,
+    "irr": 11.99,
+    "roi": 79.76,
+    "payback": 5.73,
+    "tco": {
+      "capex": 3860,
+      "opexProject": 458,
+      "contingency": 386,
+      "opexOps10y": 4300,
+      "reinvestY6": 180,
+      "total": 9184
+    },
+    "rows": [
+      { "t": 0, "util": "—", "rev": 0, "opex": 0, "reinv": 0, "cf": -4704, "cum": -4704, "pv": -4704.0 },
+      { "t": 1, "util": "80%", "rev": 1056, "opex": 430, "reinv": 0, "cf": 626, "cum": -4078, "pv": 569.09 },
+      { "t": 2, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": -3188, "pv": 735.54 },
+      { "t": 3, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": -2298, "pv": 668.67 },
+      { "t": 4, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": -1408, "pv": 607.88 },
+      { "t": 5, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": -518, "pv": 552.62 },
+      { "t": 6, "util": "100%", "rev": 1320, "opex": 430, "reinv": 180, "cf": 710, "cum": 192, "pv": 400.78 },
+      { "t": 7, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": 1082, "pv": 456.71 },
+      { "t": 8, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": 1972, "pv": 415.19 },
+      { "t": 9, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": 2862, "pv": 377.45 },
+      { "t": 10, "util": "100%", "rev": 1320, "opex": 430, "reinv": 0, "cf": 890, "cum": 3752, "pv": 343.13 }
+    ]
+  },
+  "commPlan": {
+    "internalChannels": 15,
+    "totalChannels": 55,
+    "matrix": [
+      {
+        "agenda": "Rapat Progres & Tracking Pabrik",
+        "audience": "PM, ME, CM, PC, V1, V3",
+        "channel": "Video call + Log progres slot",
+        "freq": "Mingguan (W1–W24)",
+        "owner": "PM"
+      },
+      {
+        "agenda": "Review Antarmuka & BoD (Freeze W7)",
+        "audience": "ME, NW, CM, V2, V3, V4",
+        "channel": "Workshop desain & shop drawing",
+        "freq": "2×/minggu (W4–W11)",
+        "owner": "ME"
+      },
+      {
+        "agenda": "Laporan Status Eksekutif & EVM",
+        "audience": "Sponsor, Project Leader, PM",
+        "channel": "Dashboard ringkas & memo",
+        "freq": "Dua mingguan + Gate",
+        "owner": "PM"
+      },
+      {
+        "agenda": "Eskalasi Change Control (CCB)",
+        "audience": "Sponsor, PM, PC, ME, HSE",
+        "channel": "Change Request Form formal",
+        "freq": "Ad-hoc (jika >USD 25 rb / geser W24)",
+        "owner": "PM"
+      },
+      {
+        "agenda": "Toolbox Meeting & Clearance HSE",
+        "audience": "HSE, CM, tim lapangan V1–V4",
+        "channel": "Briefing tapak & izin kerja",
+        "freq": "Harian (W10–W23)",
+        "owner": "HSE"
+      }
+    ]
+  },
+  "evmDetail": {
+    "bac": 4318,
+    "pv": 2100,
+    "ev": 1950,
+    "ac": 2080,
+    "spi": 0.929,
+    "cpi": 0.938,
+    "sv": -150,
+    "cv": -130,
+    "eac": 4606,
+    "vac": -288,
+    "correctiveActions": [
+      {
+        "issue": "Progres fabrikasi / pengiriman M&E tertinggal (SPI 0,929 · SV −USD 150 rb)",
+        "action": "Audit slot pabrik V3 mingguan, siapkan ekspedisi pengiriman, dan paralelkan pre-wiring tapak.",
+        "pic": "ME & PC"
+      },
+      {
+        "issue": "Biaya aktual melebihi nilai pekerjaan diterima (CPI 0,938 · CV −USD 130 rb)",
+        "action": "Bekukan perubahan non-kritis, kendalikan lembur/klaim vendor lewat batas wewenang PM (<=USD 25 rb).",
+        "pic": "PC & PM"
+      },
+      {
+        "issue": "Risiko keterlambatan W17 menekan jendela instalasi & uji SAT/IST",
+        "action": "Review test script SAT sejak W18 dan konfirmasi 2 field engineer V3 agar W18–W20 tetap paralel.",
+        "pic": "ME & V2"
+      }
+    ]
+  }
 };
