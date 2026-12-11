@@ -1754,3 +1754,47 @@ table th {
     opacity: 1 !important;
   }
 }
+
+/* Kamus Istilah di Panel Catatan Pembicara */
+.notes-glossary {
+  margin: 14px 0 4px;
+  padding: 12px 13px;
+  background: #f2f4ec;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+}
+.notes-glossary:empty {
+  display: none;
+}
+.notes-glossary-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.notes-glossary-list {
+  display: grid;
+  gap: 7px;
+}
+.notes-glossary-item {
+  font-size: 11px;
+  line-height: 1.45;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e5da;
+}
+.notes-glossary-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.notes-glossary-item strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-deep);
+}
+.notes-glossary-item span {
+  color: var(--muted);
+}

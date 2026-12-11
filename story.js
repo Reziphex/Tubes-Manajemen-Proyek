@@ -329,7 +329,7 @@ window.PABStory = {
     function conclusion() {
       return frame(`<div class="closing-story">
         <div class="closing-verdict">
-          <span class="eyebrow">REKOMENDASI KELOMPOK</span>
+          <span class="eyebrow">REKOMENDASI KELOMPOK 2</span>
           <h3>Lanjut<br><span>bersyarat.</span></h3>
           <p>500 kW IT · 24 minggu<br>USD 4,704 juta investasi awal · NPV +USD 423 rb</p>
           <div class="closing-thanks">Terima kasih.<br><span>Kami siap berdiskusi.</span></div>
@@ -352,7 +352,7 @@ window.PABStory = {
             <span>✓ 15 Risiko &amp; EVM W16</span>
             <button class="qa-trigger-btn" data-qa-tab="finance" style="margin-left:auto">Buka Bank Bukti Q&amp;A (Q) ↗</button>
           </div>
-          <p class="chart-note" style="margin-top:12px">Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
+          <p class="chart-note" style="margin-top:12px">Kelompok 2 · Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
         </div>
       </div>`);
     }
