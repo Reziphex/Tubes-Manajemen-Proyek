@@ -1817,3 +1817,869 @@ table th {
 .notes-glossary-item span {
   color: var(--muted);
 }
+
+
+/* ==========================================================================
+   V10: KEYNOTE 16:9 AUTO-SCALING STAGE & PROJECTOR-GRADE TYPOGRAPHY
+   Menjamin 100% slide muat 1 layar tanpa scrollbar di semua resolusi desktop/proyektor
+   ========================================================================== */
+@media (min-width: 761px) {
+  body:not(.export-mode) {
+    overflow: hidden;
+  }
+
+  body:not(.export-mode) .app-shell {
+    grid-template-columns: 174px minmax(0, 1fr);
+    grid-template-rows: 54px minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body:not(.export-mode) .topbar {
+    padding: 0 20px;
+    gap: 16px;
+  }
+
+  body:not(.export-mode) .brand {
+    font-size: 16px;
+    min-width: 146px;
+    gap: 10px;
+  }
+
+  body:not(.export-mode) .brand-mark {
+    width: 30px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  body:not(.export-mode) .brand-sub {
+    font-size: 7.5px;
+    line-height: 1.4;
+  }
+
+  body:not(.export-mode) .tool-button,
+  body:not(.export-mode) .primary-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  body:not(.export-mode) .sidebar {
+    padding: 18px 12px 14px;
+    gap: 14px;
+    overflow-y: auto;
+  }
+
+  body:not(.export-mode) .chapter-link {
+    padding: 10px 9px;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+  }
+
+  body:not(.export-mode) .sidebar-bottom > p {
+    font-size: 15px;
+    padding: 8px 9px 14px;
+  }
+
+  body:not(.export-mode) .side-rule {
+    margin: 14px 9px 10px;
+  }
+
+  body:not(.export-mode) .workspace {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding: 10px 18px 8px;
+    max-width: none;
+    overflow: hidden;
+  }
+
+  body:not(.export-mode) .deck-meta {
+    margin-bottom: 6px;
+    font-size: 9.5px;
+    flex-shrink: 0;
+  }
+
+  body:not(.export-mode) .stage-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  body:not(.export-mode) .stage-viewport {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  body:not(.export-mode) .stage-scaler {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(24, 28, 14, 0.08), 0 22px 48px -20px rgba(24, 28, 14, 0.22);
+  }
+
+  body:not(.export-mode) #slide.slide {
+    width: 1440px !important;
+    height: 810px !important;
+    min-height: 810px !important;
+    max-height: 810px !important;
+    max-width: none !important;
+    transform: scale(var(--stage-scale, 1));
+    transform-origin: top left;
+    overflow: hidden !important;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 34px 54px 24px !important;
+  }
+
+  body:not(.export-mode) .notes-panel {
+    width: 330px;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 6px;
+  }
+
+  /* Jangan ubah komposisi 16:9 slide saat panel catatan terbuka — cukup auto-scale! */
+  body:not(.export-mode).with-notes #slide.slide {
+    padding: 34px 54px 24px !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide h2 {
+    font-size: 36px !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-art {
+    display: flex !important;
+    max-width: 480px !important;
+    margin-top: 0 !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-monument {
+    font-size: 148px !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .editorial-cover-bar {
+    grid-template-columns: 200px minmax(0, 1fr) 200px !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-meta-left {
+    text-align: left !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-meta-right {
+    text-align: right !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .ppt-two-col {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .ppt-overview {
+    grid-template-columns: 0.92fr 1.35fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .budget-layout {
+    grid-template-columns: 0.92fr 1.25fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .finance-layout {
+    grid-template-columns: 1.22fr 0.92fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .ppt-resources-grid {
+    grid-template-columns: 0.88fr 1.28fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .risk-layout {
+    grid-template-columns: 1.08fr 1fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .closing-story {
+    grid-template-columns: 0.85fr 1.35fr !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-bottom {
+    grid-template-columns: 1fr auto !important;
+  }
+  body:not(.export-mode).with-notes #slide.slide .cover-academic {
+    text-align: right !important;
+  }
+
+  /* Bottom controls lebih ringkas agar panggung 16:9 maksimal */
+  body:not(.export-mode) .deck-controls {
+    padding: 8px 0 4px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  body:not(.export-mode) .under-deck {
+    padding-top: 2px;
+    font-size: 9.5px;
+    flex-shrink: 0;
+  }
+
+  /* Mode Presentasi Theater (Latar gelap fokus proyektor) */
+  body:not(.export-mode).presenting {
+    background: #14170e;
+  }
+
+  body:not(.export-mode).presenting .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    background: #14170e;
+  }
+
+  body:not(.export-mode).presenting .workspace {
+    padding: 12px 18px 8px;
+    background: #14170e;
+  }
+
+  body:not(.export-mode).presenting .stage-scaler {
+    box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.72);
+  }
+
+  body:not(.export-mode).presenting .deck-controls {
+    padding: 8px 6px 2px;
+    color: #d2d8c5;
+  }
+
+  body:not(.export-mode).presenting .slide-position,
+  body:not(.export-mode).presenting .timer-button {
+    color: #b8c0aa;
+  }
+
+  body:not(.export-mode).presenting .slide-position > span:first-child {
+    color: #fafbf8;
+  }
+
+  body:not(.export-mode).presenting .speaker-pill {
+    background: #272d18;
+    color: #e4ead6;
+    border-color: #3d4628;
+  }
+
+  body:not(.export-mode).presenting .progress-step {
+    background: #333a24;
+  }
+
+  body:not(.export-mode).presenting .progress-step.seen {
+    background: #6c7758;
+  }
+
+  body:not(.export-mode).presenting .progress-step.active {
+    background: #e06d42;
+  }
+
+  body:not(.export-mode).presenting .motion-button {
+    background: #242a17;
+    color: #d6dccb;
+  }
+
+  body:not(.export-mode).presenting .icon-button,
+  body:not(.export-mode).presenting .arrow-button {
+    color: #e6ebdc;
+    border-color: #424a30;
+  }
+
+  body:not(.export-mode).presenting .arrow-button.next {
+    background: #b9522a;
+    border-color: #b9522a;
+  }
+}
+
+.speaker-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: #e7ebe0;
+  border: 1px solid #d3d8c9;
+  color: var(--ink-deep);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+/* ==========================================================================
+   PROJECTOR-GRADE TYPOGRAPHY & VISUAL HIERARCHY (OPTIMAL AT 1440 x 810)
+   ========================================================================== */
+.slide .slide-top {
+  padding-bottom: 9px;
+  margin-bottom: 12px;
+}
+
+.slide .slide-top .eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+.slide .slide-watermark {
+  font-size: 10.5px;
+  letter-spacing: 1.3px;
+}
+
+.slide h2 {
+  font-size: 36px !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.032em;
+  max-width: 1120px;
+}
+
+.slide .lede {
+  font-size: 15.5px !important;
+  line-height: 1.45 !important;
+  color: #4a4f40;
+  max-width: 960px;
+  margin-top: 6px;
+}
+
+.slide .slide-body.ppt-body {
+  margin-top: 16px !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 !important;
+}
+
+.slide .slide-foot {
+  margin-top: auto !important;
+  padding-top: 10px !important;
+  font-size: 11px !important;
+}
+
+.slide .slide-foot .takeaway {
+  font-size: 13px !important;
+}
+
+.slide .subtle-label,
+.slide .kicker {
+  font-size: 11px !important;
+  letter-spacing: 0.9px;
+}
+
+.slide .callout {
+  padding: 13px 16px;
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+.slide .chart-note {
+  font-size: 11.5px !important;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+
+.slide .qa-trigger-btn {
+  font-size: 11px;
+  padding: 5px 10px;
+}
+
+/* SLIDE 1: COVER — Monumental, lapang, kontras proyektor */
+.slide.cover {
+  padding: 32px 54px 26px !important;
+}
+
+.slide.cover .editorial-cover-bar {
+  grid-template-columns: 200px minmax(0, 1fr) 200px;
+  padding-bottom: 12px;
+}
+
+.slide.cover .cover-meta-left,
+.slide.cover .cover-meta-right {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.slide.cover .cover-meta-brief {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #454a3a;
+  line-height: 1.4;
+}
+
+.slide.cover .cover-monument {
+  font-size: 148px !important;
+  line-height: 0.9;
+}
+
+.slide.cover .editorial-art {
+  max-height: 280px !important;
+  max-width: 480px;
+}
+
+.slide.cover .editorial-metrics-strip {
+  padding: 14px 0 8px;
+  font-size: 12px;
+}
+
+.slide.cover .editorial-metrics-strip strong {
+  font-size: 18px;
+}
+
+.slide.cover .cover-bottom {
+  padding-top: 14px;
+}
+
+.slide.cover .cover-person {
+  font-size: 13px;
+}
+
+.slide.cover .cover-person small {
+  font-size: 11px;
+}
+
+.slide.cover .cover-academic {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* SLIDE 2: OVERVIEW */
+.slide .ppt-overview {
+  grid-template-columns: 0.92fr 1.35fr;
+  gap: 44px;
+}
+
+.slide .ppt-hero-card {
+  padding: 28px 28px;
+  gap: 16px;
+}
+
+.slide .ppt-hero-card .big-num {
+  font-size: 62px !important;
+}
+
+.slide .ppt-hero-card p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.slide .ppt-kpi-pair strong {
+  font-size: 24px;
+}
+
+.slide .ppt-kpi-pair span {
+  font-size: 11.5px;
+}
+
+.slide .ppt-list-row {
+  padding: 15px 0;
+  grid-template-columns: 38px 1fr;
+}
+
+.slide .ppt-num {
+  font-size: 13px;
+}
+
+.slide .ppt-list-row h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.slide .ppt-list-row p {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* SLIDE 3: CHARTER — Lega & muat 100% tanpa scroll */
+.slide .ppt-stat-grid {
+  gap: 12px 24px;
+}
+
+.slide .ppt-stat-grid .stat {
+  padding: 8px 0 4px;
+}
+
+.slide .ppt-stat-grid .big-num {
+  font-size: 36px !important;
+  margin-top: 4px;
+}
+
+.slide .ppt-stat-grid p {
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.slide .ppt-sys-grid {
+  gap: 10px;
+}
+
+.slide .ppt-sys-card {
+  padding: 12px 14px;
+  background: #f5f6f1;
+  border-top: 2px solid var(--ink);
+}
+
+.slide .ppt-sys-card strong {
+  font-size: 14px;
+}
+
+.slide .ppt-sys-card .mono {
+  font-size: 11px;
+}
+
+.slide .ppt-sys-card p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.slide .ppt-col-stack {
+  gap: 13px;
+}
+
+.slide .ppt-panel {
+  padding: 15px 18px;
+}
+
+.slide .ppt-bullets,
+.slide .ppt-steps {
+  font-size: 13px;
+  line-height: 1.48;
+  gap: 7px;
+}
+
+.slide .gate-row {
+  margin-top: 2px;
+  gap: 14px;
+}
+
+.slide .gate {
+  padding-top: 9px;
+}
+
+.slide .gate strong {
+  font-size: 16px;
+}
+
+.slide .gate p {
+  font-size: 12px;
+}
+
+.slide .ppt-charter-gov {
+  padding: 10px 14px;
+  gap: 14px;
+}
+
+.slide .ppt-charter-gov strong {
+  font-size: 12px;
+}
+
+/* SLIDE 4: GANTT 24 MINGGU — Garis vertikal W17 menonjol */
+.slide .ppt-gantt-top {
+  margin-bottom: 10px;
+}
+
+.slide .legend {
+  font-size: 11.5px;
+}
+
+.slide .ppt-w17-badge {
+  font-size: 11.5px;
+  padding: 6px 12px;
+}
+
+.slide .gantt-table {
+  position: relative;
+}
+
+.slide .gantt-w17-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(185px + (100% - 185px) * 16 / 24);
+  width: calc((100% - 185px) / 24);
+  background: rgba(185, 82, 42, 0.11);
+  border-left: 1.5px dashed rgba(185, 82, 42, 0.6);
+  border-right: 1.5px dashed rgba(185, 82, 42, 0.6);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide .gantt-head,
+.slide .gantt-row {
+  grid-template-columns: 185px repeat(24, minmax(0, 1fr)) !important;
+  height: 28px !important;
+}
+
+.slide .gantt-row:before {
+  left: 185px !important;
+}
+
+.slide .gantt-head {
+  font-size: 10.5px;
+}
+
+.slide .gantt-label {
+  font-size: 12.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.slide .gantt-bar {
+  height: 15px !important;
+}
+
+.slide .ppt-milestones {
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.slide .ppt-milestones .mono {
+  font-size: 11px;
+}
+
+.slide .ppt-milestones strong {
+  font-size: 14.5px;
+}
+
+.slide .ppt-milestones p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* SLIDE 5: ANGGARAN */
+.slide .ppt-budget {
+  grid-template-columns: 0.94fr 1.25fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.slide .donut {
+  width: 198px;
+}
+
+.slide .donut-label strong {
+  font-size: 34px;
+}
+
+.slide .budget-part {
+  font-size: 12.5px;
+}
+
+.slide .budget-part strong {
+  font-size: 15px;
+}
+
+.slide .capex-list {
+  gap: 11px;
+}
+
+.slide .capex-item {
+  font-size: 13px;
+}
+
+.slide .capex-item strong {
+  font-size: 12.5px;
+}
+
+.slide .mini-bar {
+  height: 8px;
+}
+
+/* SLIDE 6: KELAYAKAN FINANSIAL */
+.slide .finance-layout {
+  grid-template-columns: 1.22fr 0.94fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.slide .finance-stats .big-num {
+  font-size: 32px !important;
+}
+
+.slide .finance-assumptions {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.slide .ppt-mini-table th,
+.slide .ppt-mini-table td {
+  font-size: 12.5px;
+  padding: 10px 8px;
+}
+
+.slide .ppt-tag {
+  font-size: 10.5px;
+  padding: 4px 8px;
+}
+
+/* SLIDE 7: SUMBER DAYA & RACI */
+.slide .ppt-resources-grid {
+  grid-template-columns: 0.88fr 1.28fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.slide .ppt-kpi-strip strong {
+  font-size: 22px;
+}
+
+.slide .ppt-kpi-strip small {
+  font-size: 11px;
+}
+
+.slide .vendor-list {
+  gap: 9px;
+}
+
+.slide .vendor-card {
+  padding: 11px 14px;
+}
+
+.slide .vendor-card strong {
+  font-size: 13.5px;
+}
+
+.slide .vendor-card p {
+  font-size: 11.5px;
+}
+
+.slide .vendor-card .vendor-price {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.slide .ppt-raci th,
+.slide .ppt-raci td {
+  padding: 8.5px 5px;
+  font-size: 11.5px;
+}
+
+.slide .raci-badge {
+  min-width: 24px;
+  height: 24px;
+  font-size: 10.5px;
+}
+
+.slide .raci-explainer {
+  font-size: 11.5px;
+  margin-top: 12px;
+}
+
+/* SLIDE 8: RISK MATRIX 5x5 */
+.slide .risk-layout {
+  grid-template-columns: 1.08fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.slide .heatmap {
+  grid-template-rows: repeat(5, 62px) 24px !important;
+  gap: 6px;
+}
+
+.slide .heatmap-axis,
+.slide .axis-label,
+.slide .heatmap-footer {
+  font-size: 11px;
+}
+
+.slide .risk-point {
+  font-size: 10px;
+  padding: 5px 6px;
+  min-width: 30px;
+}
+
+.slide .heatmap-cell.crowded .risk-point {
+  font-size: 8.5px !important;
+  padding: 4px 2px !important;
+}
+
+.slide .risk-counts {
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.slide .ppt-risk-card {
+  padding: 15px 18px;
+}
+
+.slide .ppt-risk-card h3 {
+  font-size: 18px;
+  margin: 8px 0 6px;
+}
+
+.slide .ppt-risk-card p {
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+
+/* SLIDE 9: PENGENDALIAN MUTU, EVM & CHANGE CONTROL */
+.slide .ppt-gate-flow {
+  gap: 16px;
+}
+
+.slide .ppt-gate-card {
+  padding: 16px 18px;
+}
+
+.slide .ppt-gate-card .eyebrow {
+  font-size: 10.5px;
+}
+
+.slide .ppt-gate-card h3 {
+  font-size: 22px;
+}
+
+.slide .ppt-gate-card p {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.slide .ppt-evm-row strong {
+  font-size: 30px;
+}
+
+.slide .ppt-evm-row small {
+  font-size: 10.5px;
+}
+
+.slide .ppt-evm-row span {
+  font-size: 11.5px;
+}
+
+/* SLIDE 10: KESIMPULAN */
+.slide .closing-story {
+  grid-template-columns: 0.85fr 1.35fr !important;
+  gap: 40px !important;
+  align-items: center !important;
+}
+
+.slide .closing-verdict {
+  padding: 30px 30px !important;
+}
+
+.slide .closing-verdict h3 {
+  font-size: 50px !important;
+}
+
+.slide .closing-verdict p {
+  font-size: 14px !important;
+}
+
+.slide .closing-thanks {
+  font-size: 19px !important;
+  margin-top: 22px !important;
+  padding-top: 18px !important;
+}
+
+.slide .closing-prerequisites {
+  padding: 16px 20px !important;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.slide .closing-steps > div {
+  padding: 12px 0 !important;
+}
+
+.slide .closing-steps strong {
+  font-size: 16px;
+}
+
+.slide .closing-steps p {
+  font-size: 13px;
+}
+
+.slide .ppt-checklist-strip {
+  margin-top: 12px;
+  font-size: 11.5px;
+}

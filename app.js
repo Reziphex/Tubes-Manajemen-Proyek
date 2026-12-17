@@ -43,7 +43,7 @@
     return `<svg viewBox="0 0 600 430" role="img" aria-labelledby="hall-art-title"><title id="hall-art-title">Ilustrasi konseptual data hall modular empat rak, sistem daya, dan pendinginan</title><defs><pattern id="floor-grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .55 -1 .55 300 80)"><path d="M30 0H0v30" fill="none" stroke="#d7ddcd" stroke-width="1"/></pattern><filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><ellipse cx="314" cy="335" rx="210" ry="44" fill="#20392a" opacity=".1" filter="url(#shadow)"/><path d="m50 248 246-136 255 139-246 139Z" fill="#e0e5d7"/><path d="m50 248 255 139v14L50 262Z" fill="#b4c2ac"/><path d="m305 387 246-136v14L305 401Z" fill="#94a98e"/><path d="m50 248 246-136 255 139-246 139Z" fill="url(#floor-grid)"/><path d="m92 246 204-113 213 116-204 112Z" fill="none" stroke="#f9fcf0" stroke-width="4"/><path d="M95 251 304 367 506 256" fill="none" stroke="#df603a" stroke-width="5"/>${rack(267,126,0)}${rack(213,156,1)}${rack(159,186,2)}${rack(105,216,3)}<g transform="translate(388 225)"><path d="m0 0 45-25 43 24-45 25Z" fill="#d9e3cb"/><path d="m0 0 43 24v56L0 57Z" fill="#a2bba0"/><path d="m43 24 45-25v56L43 80Z" fill="#708c72"/><path d="m9 14 25 14v33L9 47Z" fill="#c9d9bb"/><path d="m53 28 25-14v31L53 59Z" fill="#243d30"/><path d="m57 31 16-9M57 38l16-9M57 45l16-9" stroke="#b0c8a1" stroke-width="2"/><circle cx="21" cy="40" r="9" fill="none" stroke="#5e8467" stroke-width="2"/></g><path d="m342 181 44 24 1 22" fill="none" stroke="#df603a" stroke-width="4"/><path d="m323 193 43 24v27" fill="none" stroke="#89a7a0" stroke-width="4"/><path d="m303 110 31-17 67 37" fill="none" stroke="#a8b5a1" stroke-dasharray="4 5"/><text x="407" y="136" fill="#728171" font-family="monospace" font-size="10">N+1 READY</text><path d="M92 303v24l75 41" fill="none" stroke="#a8b5a1" stroke-dasharray="4 5"/><circle cx="93" cy="302" r="4" fill="#df603a"/><text x="166" y="381" fill="#728171" font-family="monospace" font-size="9">4 RAK × 125 kW</text></svg>`;
   }
   function cover(){
-    return `<div class="editorial-cover-bar"><span class="cover-meta-left">Semester Ganjil 2026/2027</span><p class="cover-meta-brief">RENCANA PROYEK TERINTEGRASI PILOT DATA HALL MODULAR 500 KW IT DI PORTS–PIKE TECHNOLOGY CAMPUS. MENYATUKAN DAYA, PENDINGIN CAIR, DUA RUTE FIBER, DAN PENGAWASAN DALAM 24 MINGGU DENGAN INVESTASI AWAL USD 4,704 JUTA.</p><span class="cover-meta-right">Presented by Kelompok 2 · PAB-1</span></div><div class="editorial-hero"><h1 class="sr-only">PAB-1 — PORTS–Pike Technology Campus: Pilot Data Hall 500 kW dalam 24 Minggu</h1><div class="cover-monument" aria-hidden="true">PAB–1</div><div class="cover-art editorial-art">${hallArt()}</div><div class="editorial-metrics-strip"><span><strong>500 kW IT</strong> · 4 rak × 125 kW</span><span><strong>24 Minggu</strong> · Baseline W24 (18 Jun 2027)</span><span><strong>USD 4,704 Juta</strong> · Investasi awal</span><span><strong>PUE ≤ 1,25</strong> · Sumber: Laporan PAB-1</span></div></div><div class="cover-bottom"><div class="cover-team">${D.team.map(t=>`<div class="cover-person">${e(t.name)}<small>${t.nim}</small></div>`).join('')}</div><div class="cover-academic">S1 Teknik Telekomunikasi · Fakultas Teknik Elektro · Telkom University Jakarta<br>Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. · <span>Studi kasus akademik</span></div></div>`;
+    return `<div class="editorial-cover-bar"><span class="cover-meta-left">Semester Ganjil 2026/2027</span><p class="cover-meta-brief">Rencana Proyek Terintegrasi · Pilot Data Hall Modular 500 kW IT · PORTS–Pike Technology Campus</p><span class="cover-meta-right">Kelompok 2 · PAB-1</span></div><div class="editorial-hero"><h1 class="sr-only">PAB-1: PORTS–Pike Technology Campus, Pilot Data Hall 500 kW dalam 24 Minggu</h1><div class="cover-monument" aria-hidden="true">PAB–1</div><div class="cover-art editorial-art">${hallArt()}</div><div class="editorial-metrics-strip"><span><strong>500 kW IT</strong>4 rak × 125 kW</span><span><strong>24 Minggu</strong>Baseline W24 · 18 Jun 2027</span><span><strong>USD 4,704 Juta</strong>Investasi awal · ≈ Rp77,62 M</span><span><strong>PUE ≤ 1,25</strong>Target desain · Conditional GO</span></div></div><div class="cover-bottom"><div class="cover-team">${D.team.map(t=>`<div class="cover-person">${e(t.name)}<small>${t.nim}</small></div>`).join('')}</div><div class="cover-academic">S1 Teknik Telekomunikasi · Fakultas Teknik Elektro · Telkom University Jakarta<br>Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. · <span>Studi kasus akademik</span></div></div>`;
   }
   function overview(){
     const items=[['Project charter','Tujuan, lingkup, dan bukti penerimaan',2],['WBS & Gantt chart','Pekerjaan, dependensi, dan jalur kritis',3],['Cost & financial analysis','Alokasi biaya, arus kas, dan kelayakan',4],['Resource plan & RACI','Kapasitas tim, vendor, dan akuntabilitas',6],['Risk management','Pemicu, mitigasi, dan pengendalian',7]];
@@ -168,7 +168,7 @@
     root.innerHTML=s.id==='cover'?cover():title(s)+renderers[s.id]();
     root.setAttribute('aria-label',`Slide ${state.index+1} dari ${D.slides.length}: ${s.short}`);
     root.scrollTop=0;
-    document.title=`${String(state.index+1).padStart(2,'0')} · ${s.short} — PAB-1`;
+    document.title=`${String(state.index+1).padStart(2,'0')} · ${s.short} · PAB-1`;
     $('#current-number').textContent=String(state.index+1).padStart(2,'0');$('#total-number').textContent=String(D.slides.length).padStart(2,'0');
     const chapter=D.chapters.find(c=>state.index>=c.start&&state.index<=c.end);
     $('#chapter-label').textContent=String(D.chapters.indexOf(chapter)).padStart(2,'0')+' / '+chapter.label.toUpperCase();
@@ -176,10 +176,12 @@
     $$('.progress-step').forEach((b,i)=>{b.classList.toggle('active',i===state.index);b.classList.toggle('seen',i<state.index);if(i===state.index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
     $('#prev-btn').disabled=state.index===0;$('#next-btn').disabled=state.index===D.slides.length-1;
     const speaker=state.index<3?D.team[0]:state.index<5?D.team[1]:state.index<7?D.team[2]:D.team[3];
+    const pill=$('#speaker-pill');
+    if(pill)pill.textContent=speaker.name.split(' ')[0]+' · '+speaker.slides;
     $('#speaker-assignment').innerHTML=`<strong>${e(speaker.name)}</strong> · Kelompok 2 (usulan)<br>Slide ${state.index+1}/${D.slides.length} · ${s.duration}`;
     $('#speaker-script').innerHTML=s.notes.map(p=>`<p>${e(p)}</p>`).join('');$('#speaker-cue').textContent=s.cue;
     if($('#speaker-glossary')){$('#speaker-glossary').innerHTML=(s.glossary&&s.glossary.length)?`<div class="notes-glossary-title">KAMUS ISTILAH SLIDE INI</div><div class="notes-glossary-list">${s.glossary.map(([term,desc])=>`<div class="notes-glossary-item"><strong>${e(term)}</strong><span>${e(desc)}</span></div>`).join('')}</div>`:'';}
-    $('#next-title').textContent=state.index<D.slides.length-1?D.slides[state.index+1].short:'Selesai — diskusi dan tanya jawab';
+    $('#next-title').textContent=state.index<D.slides.length-1?D.slides[state.index+1].short:'Selesai: diskusi dan tanya jawab';
     $('#live-status').textContent=`Slide ${state.index+1}: ${s.short}`;
     history.replaceState(null,'','#'+(state.index+1));
     if(!quiet)window.PABMotion?.play(root,{detail:!animate});
@@ -199,7 +201,22 @@
   function sync(){send({type:'state',index:state.index,tabs:state.tabs,scenario:state.scenario,revenue:state.revenue,capex:state.capex,story:story.snapshot()});}
   window.addEventListener('storage',ev=>{if(ev.key==='pab1-sync-'+location.pathname&&ev.newValue){try{receive(JSON.parse(ev.newValue));}catch(_){}}});
   function toast(message){clearTimeout(toastTimeout);$('#toast').textContent=message;$('#toast').hidden=false;toastTimeout=setTimeout(()=>{$('#toast').hidden=true;},4200);}
-  function showNotes(open=!document.body.classList.contains('with-notes')){if(presenter)open=true;$('#notes-panel').hidden=!open;document.body.classList.toggle('with-notes',open);$('#notes-btn').setAttribute('aria-pressed',String(open));}
+  function fitStage(){
+    const vp=$('#stage-viewport'),sc=$('#stage-scaler');
+    if(!vp||!sc)return;
+    if(window.innerWidth<=760||document.body.classList.contains('export-mode')){
+      sc.style.removeProperty('--stage-scale');
+      sc.style.width='';sc.style.height='';
+      return;
+    }
+    const vw=vp.clientWidth,vh=vp.clientHeight;
+    if(!vw||!vh)return;
+    const scale=Math.max(0.25,Math.min(vw/1440,vh/810));
+    sc.style.setProperty('--stage-scale',scale.toFixed(4));
+    sc.style.width=Math.floor(1440*scale)+'px';
+    sc.style.height=Math.floor(810*scale)+'px';
+  }
+  function showNotes(open=!document.body.classList.contains('with-notes')){if(presenter)open=true;$('#notes-panel').hidden=!open;document.body.classList.toggle('with-notes',open);$('#notes-btn').setAttribute('aria-pressed',String(open));requestAnimationFrame(fitStage);}
   function showOverview(){
     $('#overview-grid').innerHTML=D.slides.map((s,i)=>`<button class="overview-card ${i===state.index?'active':''}" data-goto="${i}"><span class="eyebrow">SLIDE ${String(i+1).padStart(2,'0')}</span><strong>${e(s.short)}</strong><small>${i===0?'NAMA PROYEK':i===1?'OVERVIEW':e(s.tag)}</small></button>`).join('');$('#overview-dialog').showModal();
   }
@@ -427,14 +444,16 @@
   function replayMotion(){window.PABMotion?.replay();send({type:'motion-replay'});}
   $('#chapter-nav').innerHTML=D.chapters.map((c,i)=>`<button class="chapter-link" data-chapter="${i}">${icon(c.icon)}<span>${c.label}</span><span class="chapter-range">${c.range}</span></button>`).join('');
   $('#progress-track').innerHTML=D.slides.map((s,i)=>`<button class="progress-step" data-goto="${i}" title="${i+1}. ${e(s.short)}" aria-label="Slide ${i+1}: ${e(s.short)}"></button>`).join('');
-  hydrate();renderSlide(true);
+  hydrate();renderSlide(true);fitStage();
+  if(window.ResizeObserver&&$('#stage-viewport'))new ResizeObserver(fitStage).observe($('#stage-viewport'));
+  window.addEventListener('resize',fitStage);
   if(presenter){document.body.classList.add('presenter-mode');showNotes(true);send({type:'hello'});}
   $('#prev-btn').addEventListener('click',()=>go(state.index-1));$('#next-btn').addEventListener('click',()=>go(state.index+1));
   $('#qa-btn')?.addEventListener('click',()=>showQA());$('#print-btn')?.addEventListener('click',exportPDF);
   $('#overview-btn').addEventListener('click',showOverview);$('#notes-btn').addEventListener('click',()=>showNotes());$('#close-notes').addEventListener('click',()=>showNotes(false));
-  $('#fullscreen-btn').addEventListener('click',toggleFullscreen);$('#present-btn').addEventListener('click',()=>{showNotes(false);document.body.classList.add('presenting');window.PABMotion?.replay();toast('Mode presentasi · ← → slide · R ulang animasi · Esc keluar');});
+  $('#fullscreen-btn').addEventListener('click',toggleFullscreen);$('#present-btn').addEventListener('click',()=>{showNotes(false);document.body.classList.add('presenting');requestAnimationFrame(fitStage);window.PABMotion?.replay();toast('Mode presentasi · ← → slide · L laser · Q bukti · Esc keluar');});
   $('#motion-toggle').addEventListener('click',toggleMotion);
-  $('#exit-present').addEventListener('click',()=>document.body.classList.remove('presenting'));$('#presenter-window-btn').addEventListener('click',openPresenter);
+  $('#exit-present').addEventListener('click',()=>{document.body.classList.remove('presenting');requestAnimationFrame(fitStage);});$('#presenter-window-btn').addEventListener('click',openPresenter);
   $('#help-btn').addEventListener('click',()=>showInfo('help'));$('#source-btn').addEventListener('click',()=>showInfo('source'));
   $('#timer-btn').addEventListener('click',toggleTimer);$('#reset-timer').addEventListener('click',()=>{elapsed=0;timerStarted=null;timerTick();});setInterval(timerTick,500);
   $$('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
@@ -490,7 +509,7 @@
       case 'w':case 'W':toggleBlank('white');break;
       case 'n':case 'N':showNotes();break;case 'p':case 'P':openPresenter();break;case 'g':case 'G':showOverview();break;case 'f':case 'F':toggleFullscreen();break;
       case 'a':case 'A':toggleMotion();break;case 'r':case 'R':replayMotion();break;
-      case 'Escape':if(state.blankMode)toggleBlank(state.blankMode);else if(state.laser)toggleLaser(false);else if(document.body.classList.contains('with-notes')&&!presenter)showNotes(false);else document.body.classList.remove('presenting');break;
+      case 'Escape':if(state.blankMode)toggleBlank(state.blankMode);else if(state.laser)toggleLaser(false);else if(document.body.classList.contains('with-notes')&&!presenter)showNotes(false);else{document.body.classList.remove('presenting');requestAnimationFrame(fitStage);}break;
     }
   });
   window.addEventListener('hashchange',()=>{if(!/^#[0-9]+$/.test(location.hash))return;const index=(parseInt(location.hash.slice(1),10)||1)-1;if(index!==state.index)go(index);});

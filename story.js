@@ -66,9 +66,9 @@ window.PABStory = {
           <div class="ppt-panel">
             <span class="eyebrow">DEFINITION OF DONE / BUKTI PENERIMAAN</span>
             <ul class="ppt-bullets">
-              <li><strong>100% beban 4 jam</strong> — uji integrasi (IST) & load bank tanpa gangguan.</li>
-              <li><strong>Redundansi N+1 terverifikasi</strong> — UPS, pompa/CDU, dan uji perpindahan daya.</li>
-              <li><strong>Dokumen & izin lengkap</strong> — as-built, manual, pelatihan & punch list kritis ditutup.</li>
+              <li><strong>100% beban 4 jam:</strong> uji integrasi (IST) &amp; load bank tanpa gangguan.</li>
+              <li><strong>Redundansi N+1 terverifikasi:</strong> UPS, pompa/CDU, dan uji perpindahan daya.</li>
+              <li><strong>Dokumen &amp; izin lengkap:</strong> as-built, manual, pelatihan &amp; punch list kritis ditutup.</li>
             </ul>
           </div>
           ${callout('<strong>Di luar lingkup:</strong> GPU/server, pembangkit listrik kampus, remediasi lahan, dan operasi setelah serah terima.')}
@@ -101,6 +101,7 @@ window.PABStory = {
         </div>
         <div class="gantt-scroll">
           <div class="gantt-table">
+            <div class="gantt-w17-band" aria-hidden="true"></div>
             <div class="gantt-head"><span>KELOMPOK AKTIVITAS</span>${Array.from({length: 24}, (_, i) => `<span class="${i === 16 ? 'gantt-w17' : ''}">${i + 1}</span>`).join('')}</div>
             ${D.gantt.map((r, i) => `<div class="gantt-row"><span class="gantt-label">${r.label}</span><div class="gantt-bar ${r.critical ? 'critical' : ''} ${i === 10 ? 'last' : ''}" style="grid-column:${r.start + 1} / ${r.end + 2}" title="${e(r.label)} · W${r.start}–W${r.end}"></div></div>`).join('')}
           </div>
@@ -130,7 +131,7 @@ window.PABStory = {
               ].map(a => `<div class="budget-part"><i style="background:${a[2]}"></i><span>${a[0]}<strong>${a[1]}</strong><span class="muted">${a[3]}</span></span></div>`).join('')}
             </div>
           </div>
-          ${callout('<strong>≈ Rp77,62 miliar</strong> (kurs asumsi Rp16.500/USD).<br><strong>Puncak Arus Kas B5 (W17–W20): USD 1.493,6 rb</strong> — 34,6% biaya proyek sebelum kontingensi.')}
+          ${callout('<strong>≈ Rp77,62 miliar</strong> (kurs asumsi Rp16.500/USD).<br><strong>Puncak Arus Kas B5 (W17–W20): USD 1.493,6 rb</strong> (34,6% biaya proyek sebelum kontingensi).')}
           <div class="ppt-tco-strip">
             <div><span class="kicker">TCO 10-TAHUN (INCL. OPEX &amp; REINVESTASI)</span><strong>USD 9,184 jt <small>(USD 9.184 rb)</small></strong></div>
             <button class="qa-trigger-btn" data-qa-tab="tco">Detail TCO &amp; Arus Kas B1–B6 ↗</button>
@@ -269,7 +270,7 @@ window.PABStory = {
           </div>
         </div>
         <div class="ppt-col-stack">
-          <div class="subtle-label">PRIORITAS UTAMA — 2 RISIKO KRITIS (SKOR 20/25)</div>
+          <div class="subtle-label">PRIORITAS UTAMA · 2 RISIKO KRITIS (SKOR 20/25)</div>
           ${topRisks.map(r => `<div class="ppt-risk-card">
             <div class="ppt-risk-head"><span class="pill orange">${r[0]} · SKOR ${r[2] * r[3]}/25</span><span class="mono">Pemilik: ${r[4]} · P${r[2]} × I${r[3]}</span></div>
             <h3>${r[1]}</h3>
@@ -352,7 +353,7 @@ window.PABStory = {
             <span>✓ 15 Risiko &amp; EVM W16</span>
             <button class="qa-trigger-btn" data-qa-tab="finance" style="margin-left:auto">Buka Bank Bukti Q&amp;A (Q) ↗</button>
           </div>
-          <p class="chart-note" style="margin-top:12px">Kelompok 2 · Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim — S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
+          <p class="chart-note" style="margin-top:12px">Kelompok 2 · Bagus Suhariadi · Alonso Elmoriza Avatara · Prana Wildan Fauzan · Farhan Taufik Qurrohim · S1 Teknik Telekomunikasi · Telkom University Jakarta</p>
         </div>
       </div>`);
     }
