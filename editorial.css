@@ -12,6 +12,7 @@
   --sage: #e4e8dc;
   --red: #a33b28;
   --radius: 4px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --shadow: 0 1px 0 #d9ddd2, 0 18px 42px -24px #1e22101f;
   --font-display: 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -86,10 +87,27 @@ table th {
   border-radius: 3px;
   font-weight: 600;
   letter-spacing: -.01em;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
 }
 
 .primary-button:hover {
   background: var(--orange);
+}
+
+.primary-button:active,
+.tool-button:active,
+.outline-button:active,
+.motion-button:active,
+.icon-button:active,
+.arrow-button:active:not(:disabled),
+.chapter-link:active {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
 }
 
 .tool-button,
@@ -98,6 +116,7 @@ table th {
 .icon-button,
 .chapter-link {
   border-radius: 3px;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .chapter-link.active {

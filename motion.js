@@ -12,7 +12,7 @@
     cleanups.forEach(fn => fn());
     cleanups = [];
   };
-  function countUp(el, delay = 220, duration = 820) {
+  function countUp(el, delay = 160, duration = 680) {
     if (!el) return;
     const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
     if (!node) return;
@@ -40,7 +40,7 @@
   }
   function animate(el, keyframes, options = {}) {
     if (!el || !el.animate) return;
-    active.push(el.animate(keyframes, {duration:650, easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards',...options}));
+    active.push(el.animate(keyframes, {duration:460, easing:'cubic-bezier(0.23, 1, 0.32, 1)',fill:'backwards',...options}));
   }
   function updateControls() {
     const on = enabled();
@@ -77,50 +77,50 @@
       flow.setAttribute('aria-hidden','true');
       floorLine.after(flow);
     }
-    const reveal = (el, delay = 0, distance = 20) => animate(el, [
+    const reveal = (el, delay = 0, distance = 14) => animate(el, [
       {opacity:0, transform:`translate3d(0,${distance}px,0)`},
       {opacity:1, transform:'translate3d(0,0,0)'}
     ], {delay});
     if (!detail) {
       animate(root, [
-        {opacity:.65, transform:`translate3d(${direction*32}px,0,0) scale(.992)`},
-        {opacity:1, transform:'translate3d(0,0,0) scale(1)'}
-      ], {duration:650});
-      reveal(root.querySelector('.slide-top, .editorial-cover-bar'), 50, 10);
-      reveal(root.querySelector('h2, .cover-title, .cover-monument'), 130, 26);
-      reveal(root.querySelector('.lede'), 210, 14);
-      reveal(root.querySelector('.cover-art'), 240, 34);
-      root.querySelectorAll('.editorial-metrics-strip > span').forEach((el, i) => reveal(el, 380 + i * 65, 14));
-      reveal(root.querySelector('.cover-bottom'), 480, 15);
-      reveal(root.querySelector('.slide-foot'), 620, 10);
-    } else reveal(scope, 0, 10);
+        {opacity:.78, transform:`translate3d(${direction*18}px,0,0)`},
+        {opacity:1, transform:'translate3d(0,0,0)'}
+      ], {duration:420});
+      reveal(root.querySelector('.slide-top, .editorial-cover-bar'), 30, 8);
+      reveal(root.querySelector('h2, .cover-title, .cover-monument'), 90, 18);
+      reveal(root.querySelector('.lede'), 140, 10);
+      reveal(root.querySelector('.cover-art'), 170, 20);
+      root.querySelectorAll('.editorial-metrics-strip > span').forEach((el, i) => reveal(el, 260 + i * 45, 10));
+      reveal(root.querySelector('.cover-bottom'), 340, 10);
+      reveal(root.querySelector('.slide-foot'), 420, 8);
+    } else reveal(scope, 0, 8);
 
-    // Kartu dan poin muncul berurutan, tanpa mengubah angka atau tata letaknya.
+    // Kartu dan poin muncul berurutan dengan ritme editorial yang tenang.
     const items = scope.querySelectorAll('.overview-item, .stat, .detail-list li, .gate, .wbs-button, .activity-row, .path-box, .convergence, .capex-item, .role-row, .vendor-card, .risk-detail, .why-step, .test-stage, .evm-metric, .change-item, .conclusion-action, .route-step, .system-node, .money-envelope, .finance-case, .handoff-flow > div, .incident-card, .acceptance-check, .closing-steps > div, .ppt-hero-card, .ppt-list-row, .ppt-sys-card, .ppt-panel, .ppt-milestones > div, .ppt-kpi-strip > div, .ppt-risk-card, .ppt-gate-card');
-    [...items].forEach((el,i) => reveal(el, (detail?45:240)+Math.min(i*65,600), 18));
+    [...items].forEach((el,i) => reveal(el, (detail?30:160)+Math.min(i*40,360), 12));
     scope.querySelectorAll('.big-num, .challenge-value').forEach((el,i) => {
       if (el.classList.contains('donut-label')) return;
-      animate(el, [{opacity:.2,transform:'translateY(12px) scale(.94)'},{opacity:1,transform:'translateY(0) scale(1)'}],{delay:240+i*55,duration:750});
-      countUp(el, 250 + i * 70, 820);
+      animate(el, [{opacity:.25,transform:'translateY(8px) scale(.96)'},{opacity:1,transform:'translateY(0) scale(1)'}],{delay:160+i*40,duration:520});
+      countUp(el, 170 + i * 50, 680);
     });
     root.querySelectorAll('.gantt-bar, .mini-bar > i, .money-bar > i').forEach((el,i) => {
       el.style.transformOrigin = 'left center';
-      animate(el, [{transform:'scaleX(0)'},{transform:'scaleX(1)'}], {delay:260+Math.min(i*45,500),duration:1000});
+      animate(el, [{transform:'scaleX(0.02)'},{transform:'scaleX(1)'}], {delay:180+Math.min(i*32,340),duration:680});
     });
     scope.querySelectorAll('.chart-click rect, .chart-svg:not(.analysis-svg) > rect').forEach((el,i) => {
       el.style.transformBox = 'fill-box';
       el.style.transformOrigin = 'center bottom';
-      animate(el, [{transform:'scaleY(.01)'},{transform:'scaleY(1)'}], {delay:220+Math.min(i*65,600),duration:1100});
+      animate(el, [{transform:'scaleY(.02)'},{transform:'scaleY(1)'}], {delay:180+Math.min(i*45,420),duration:720});
     });
     scope.querySelectorAll('.chart-svg polyline, .analysis-svg path').forEach((el,i) => {
       if (!el.getTotalLength) return;
       const length = el.getTotalLength();
-      animate(el, [{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}], {delay:400+i*60,duration:1600});
+      animate(el, [{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}], {delay:260+i*50,duration:1100});
     });
-    scope.querySelectorAll('.chart-svg circle').forEach((el,i) => animate(el,[{opacity:0},{opacity:1}],{delay:450+Math.min(i*70,1000),duration:450}));
-    scope.querySelectorAll('.heatmap-cell').forEach((el,i) => animate(el,[{opacity:.2,transform:'scale(.8)'},{opacity:1,transform:'scale(1)'}],{delay:160+i*20,duration:650}));
+    scope.querySelectorAll('.chart-svg circle').forEach((el,i) => animate(el,[{opacity:0},{opacity:1}],{delay:300+Math.min(i*50,640),duration:360}));
+    scope.querySelectorAll('.heatmap-cell').forEach((el,i) => animate(el,[{opacity:.35,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{delay:120+i*14,duration:420}));
     const donut = scope.querySelector('.donut');
-    animate(donut,[{clipPath:'circle(0% at 50% 50%)',opacity:.2},{clipPath:'circle(75% at 50% 50%)',opacity:1}],{delay:200,duration:1200});
+    animate(donut,[{clipPath:'circle(12% at 50% 50%)',opacity:.25},{clipPath:'circle(75% at 50% 50%)',opacity:1}],{delay:140,duration:820});
     if (replay) document.querySelector('#live-status').textContent='Animasi slide '+slide+' diputar ulang.';
   }
   function replay() { play(document.querySelector('#slide'),{replay:true}); }
