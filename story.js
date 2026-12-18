@@ -8,7 +8,8 @@ window.PABStory = {
 
     function frame(html) {
       const slide = source();
-      return `<p class="lede story-hook">${e(slide.hook)}</p><div class="slide-body ppt-body">${html}</div>${foot(`<span class="story-next-label">${state.index === 9 ? 'KEPUTUSAN' : 'ALUR BERIKUTNYA'}</span> ${e(slide.bridge)}`, slide.source)}`;
+      const label = state.index === 9 ? 'KEY TAKEAWAY · KEPUTUSAN' : 'KEY TAKEAWAY';
+      return `<p class="lede story-hook">${e(slide.hook)}</p><div class="slide-body ppt-body">${html}</div>${foot(`<span class="story-takeaway-badge">${label}</span> ${e(slide.bridge)}`, slide.source)}`;
     }
 
     /* SLIDE 2: OVERVIEW — 5 deliverable & 3 patokan utama */

@@ -34,7 +34,7 @@
   const tabs = (group, items) => `<div class="tabs" role="tablist" aria-label="Detail ${e(group)}">${items.map(([value,label]) => `<button class="tab ${state.tabs[group]===value?'active':''}" role="tab" aria-selected="${state.tabs[group]===value}" aria-controls="tab-${group}" id="tab-btn-${group}-${value}" data-tab-group="${group}" data-tab-name="${value}">${label}</button>`).join('')}</div>`;
   const pane = (group, html) => `<div class="tab-content" id="tab-${group}" role="tabpanel" aria-labelledby="tab-btn-${group}-${state.tabs[group]}">${html}</div>`;
   const callout = (html, tone='') => `<div class="callout ${tone}">${html}</div>`;
-  const title = slide => `<div class="slide-top"><span class="eyebrow">${e(slide.tag)}</span><span class="slide-watermark">PORTS–PIKE · PAB-1</span></div><h2>${e(slide.title)}</h2>`;
+  const title = slide => `<div class="slide-top"><div class="slide-top-left"><span class="eyebrow">${e(slide.tag)}</span>${slide.badge ? `<span class="slide-badge ${slide.badge === 'GOLDEN SLIDE' ? 'golden' : 'exec'}">${e(slide.badge)}</span>` : ''}</div><span class="slide-watermark">PORTS–PIKE · PAB-1 · ${e(slide.duration)}</span></div><h2>${e(slide.title)}</h2>`;
   const foot = (text,source) => `<div class="slide-foot"><span class="takeaway">${text}</span><span class="source-label">Sumber: Laporan PAB-1 · ${e(source)}</span></div>`;
   function rack(x,y,idx) {
     return `<g transform="translate(${x} ${y})"><polygon points="0,0 42,-23 77,-4 35,19" fill="#5f7669"/><polygon points="35,19 77,-4 77,112 35,135" fill="#243e33"/><polygon points="0,0 35,19 35,135 0,116" fill="#152e27"/><path d="M4 9 30 23v94L4 103Z" fill="#263f34"/>${Array.from({length:8},(_,i)=>`<path d="m6 ${18+i*11} 22 12" stroke="#728879" stroke-width="2"/><circle cx="25" cy="${27+i*11}" r="1.7" fill="${idx%2?'#d9e9a8':'#ef996c'}"/>`).join('')}<path d="m42 24 28-15v92l-28 15Z" fill="#304e40"/><path d="M46 28v76M52 25v76M58 22v76M64 19v76" stroke="#516c59" stroke-width="1"/><path d="m4 2 33 18 35-19" fill="none" stroke="#9bab92" stroke-width="1.5"/></g>`;
@@ -238,7 +238,7 @@
     presenterWindow=window.open(url.href,'pab1-presenter','popup,width=1280,height=850');
     if(!presenterWindow)toast('Izinkan pop-up untuk membuka jendela presenter.');else{send({type:'state',index:state.index,tabs:state.tabs});toast('Jendela presenter dibuka. Pindahkan ke layar laptop.');}
   }
-  function timerTick(){const seconds=Math.floor((elapsed+(timerStarted?Date.now()-timerStarted:0))/1000),time=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('#timer').textContent=time;$('#timer-state').textContent=timerStarted?'Jeda':(elapsed?'Lanjut':'Mulai');$('#timer-btn').classList.toggle('running',!!timerStarted);$('#timer-btn').setAttribute('aria-label',(timerStarted?'Jeda':'Mulai')+' timer '+time);}
+  function timerTick(){const seconds=Math.floor((elapsed+(timerStarted?Date.now()-timerStarted:0))/1000),time=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('#timer').textContent=time;$('#timer-state').textContent=timerStarted?'Jeda':(elapsed?'Lanjut':'Mulai');const btn=$('#timer-btn');btn.classList.toggle('running',!!timerStarted);btn.classList.toggle('timer-warn',seconds>=510&&seconds<570);btn.classList.toggle('timer-over',seconds>=570);btn.setAttribute('aria-label',(timerStarted?'Jeda':'Mulai')+' timer '+time+' dari 10:00');}
   function toggleTimer(){if(timerStarted){elapsed+=Date.now()-timerStarted;timerStarted=null;}else timerStarted=Date.now();timerTick();}
   function updateNPV(){
     const value=npv();
@@ -255,11 +255,41 @@
   }
   const qaDefaultTab=idx=>({3:'wbs',4:'tco',5:'finance',6:'org',7:'risks',8:'evm'}[idx]||'finance');
   function renderQA(){
-    const qaList=[['finance','Rumus & Tabel Finansial'],['wbs','WBS & Dictionary'],['tco','TCO & Arus Kas B1–B6'],['org','Org Chart, Levelling & Comm'],['risks','Full 15-Risk Register'],['evm','Rumus EVM & Action Plan']];
+    const qaList=[['pace','Pace 10 Menit & Checklist'],['finance','Rumus & Tabel Finansial'],['wbs','WBS & Dictionary'],['tco','TCO & Arus Kas B1–B6'],['org','Org Chart, Levelling & Comm'],['risks','Full 15-Risk Register'],['evm','Rumus EVM & Action Plan']];
     $('#qa-tabs').innerHTML=qaList.map(([k,label])=>`<button class="qa-tab ${state.qaTab===k?'active':''}" role="tab" aria-selected="${state.qaTab===k}" data-qa-switch="${k}">${label}</button>`).join('');
     const fm=D.financialModel, evmD=D.evmDetail;
     let body='';
-    if(state.qaTab==='finance'){
+    if(state.qaTab==='pace'){
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="subtle-label">TIMELINE PRESENTASI 10 MENIT (DISIPLIN PACE DOSEN)</div>
+          <table class="qa-table">
+            <thead><tr><th>Waktu</th><th>Fase</th><th>Slide</th><th>Pembicara</th><th>Fokus Utama</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0:00–0:30</td><td><strong>Opening</strong> (0,5 mnt)</td><td class="mono">01</td><td>Bagus</td><td>Salam, hook 500 kW / 24 mgg, agenda</td></tr>
+              <tr><td class="mono">0:30–2:00</td><td><strong>Background &amp; Exec Summary</strong> (1,5 mnt)</td><td class="mono">02</td><td>Bagus</td><td>Executive Summary, 5 deliverable, Conditional GO</td></tr>
+              <tr><td class="mono">2:00–6:00</td><td><strong>Golden Slide &amp; Inti</strong> (4,0 mnt)</td><td class="mono">03–05</td><td>Bagus, Alonso</td><td>4 sistem + DoD (Golden Slide), Gantt W17, CAPEX &amp; B5</td></tr>
+              <tr><td class="mono">6:00–8:30</td><td><strong>Solution &amp; Impact</strong> (2,5 mnt)</td><td class="mono">06–08</td><td>Prana, Farhan</td><td>NPV/IRR/Sensitivitas, RACI &amp; Vendor, Risk Matrix 5×5</td></tr>
+              <tr><td class="mono">8:30–9:30</td><td><strong>Closing</strong> (1,0 mnt)</td><td class="mono">09–10</td><td>Farhan</td><td>FAT–SAT–IST &amp; EVM W16, prasyarat, rekomendasi</td></tr>
+              <tr class="qa-total-row"><td class="mono"><strong>9:30–10:00</strong></td><td><strong>Q&amp;A Buffer</strong> (0,5 mnt)</td><td class="mono">Q</td><td>Semua</td><td>Antisipasi pertanyaan dosen via Bank Bukti (Q)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="subtle-label">CHECKLIST PRESENTASI FINAL (6 POIN WAJIB)</div>
+          <div class="qa-dict-list">
+            ${[
+              ['✓ 01 · Executive Summary tersedia', 'Slide 02 langsung merangkum 500 kW IT, 24 mgg, USD 4,704 jt, NPV +423,1 rb, IRR 11,99%, dan Conditional GO.'],
+              ['✓ 02 · Golden Slide jelas', 'Slide 03 diberi label GOLDEN SLIDE (4 sistem terintegrasi, DoD, batas lingkup & gate G1–G3) dengan porsi waktu inti 4,0 menit bersama Slide 04–05.'],
+              ['✓ 03 · Slide mudah dibaca', 'Kanvas 16:9 auto-scale tanpa scroll, tipografi proyektor kontras tinggi, dan Key Takeaway di setiap slide.'],
+              ['✓ 04 · Presenter sudah latihan', 'Catatan per pembicara (Bagus 01–03, Alonso 04–05, Prana 06–07, Farhan 08–10) + Kamus Istilah tersedia di panel Catatan (N).'],
+              ['✓ 05 · Durasi sesuai (10:00)', 'Timer target 00:00 / 10:00 di bar bawah berubah kuning di 8:30 (waktunya Closing) dan merah di 9:30 (buffer Q&A).'],
+              ['✓ 06 · Siap menjawab pertanyaan', 'Tekan Q kapan saja untuk membuka rumus NPV/IRR/ROI/PBP, WBS Dictionary, TCO, Org Chart, 15 Risiko, dan EVM W16.']
+            ].map(c=>`<div class="qa-dict-card"><div class="qa-dict-id">${c[0]}</div><p style="margin-top:4px;font-size:11.5px;color:var(--muted)">${c[1]}</p></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='finance'){
       const simVal=npv();
       body=`<div class="qa-grid-2">
         <div>
