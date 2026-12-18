@@ -43,7 +43,7 @@
     return `<svg viewBox="0 0 600 430" role="img" aria-labelledby="hall-art-title"><title id="hall-art-title">Ilustrasi konseptual data hall modular empat rak, sistem daya, dan pendinginan</title><defs><pattern id="floor-grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .55 -1 .55 300 80)"><path d="M30 0H0v30" fill="none" stroke="#d7ddcd" stroke-width="1"/></pattern><filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs><ellipse cx="314" cy="335" rx="210" ry="44" fill="#20392a" opacity=".1" filter="url(#shadow)"/><path d="m50 248 246-136 255 139-246 139Z" fill="#e0e5d7"/><path d="m50 248 255 139v14L50 262Z" fill="#b4c2ac"/><path d="m305 387 246-136v14L305 401Z" fill="#94a98e"/><path d="m50 248 246-136 255 139-246 139Z" fill="url(#floor-grid)"/><path d="m92 246 204-113 213 116-204 112Z" fill="none" stroke="#f9fcf0" stroke-width="4"/><path d="M95 251 304 367 506 256" fill="none" stroke="#df603a" stroke-width="5"/>${rack(267,126,0)}${rack(213,156,1)}${rack(159,186,2)}${rack(105,216,3)}<g transform="translate(388 225)"><path d="m0 0 45-25 43 24-45 25Z" fill="#d9e3cb"/><path d="m0 0 43 24v56L0 57Z" fill="#a2bba0"/><path d="m43 24 45-25v56L43 80Z" fill="#708c72"/><path d="m9 14 25 14v33L9 47Z" fill="#c9d9bb"/><path d="m53 28 25-14v31L53 59Z" fill="#243d30"/><path d="m57 31 16-9M57 38l16-9M57 45l16-9" stroke="#b0c8a1" stroke-width="2"/><circle cx="21" cy="40" r="9" fill="none" stroke="#5e8467" stroke-width="2"/></g><path d="m342 181 44 24 1 22" fill="none" stroke="#df603a" stroke-width="4"/><path d="m323 193 43 24v27" fill="none" stroke="#89a7a0" stroke-width="4"/><path d="m303 110 31-17 67 37" fill="none" stroke="#a8b5a1" stroke-dasharray="4 5"/><text x="407" y="136" fill="#728171" font-family="monospace" font-size="10">N+1 READY</text><path d="M92 303v24l75 41" fill="none" stroke="#a8b5a1" stroke-dasharray="4 5"/><circle cx="93" cy="302" r="4" fill="#df603a"/><text x="166" y="381" fill="#728171" font-family="monospace" font-size="9">4 RAK × 125 kW</text></svg>`;
   }
   function cover(){
-    return `<div class="editorial-cover-bar"><span class="cover-meta-left">Semester Ganjil 2026/2027</span><p class="cover-meta-brief">Rencana Proyek Terintegrasi · Pilot Data Hall Modular 500 kW IT · PORTS–Pike Technology Campus</p><span class="cover-meta-right">Kelompok 2 · PAB-1</span></div><div class="editorial-hero"><h1 class="sr-only">PAB-1: PORTS–Pike Technology Campus, Pilot Data Hall 500 kW dalam 24 Minggu</h1><div class="cover-monument" aria-hidden="true">PAB–1</div><div class="cover-art editorial-art">${hallArt()}</div><div class="editorial-metrics-strip"><span><strong>500 kW IT</strong>4 rak × 125 kW</span><span><strong>24 Minggu</strong>Baseline W24 · 18 Jun 2027</span><span><strong>USD 4,704 Juta</strong>Investasi awal · ≈ Rp77,62 M</span><span><strong>PUE ≤ 1,25</strong>Target desain · Conditional GO</span></div></div><div class="cover-bottom"><div class="cover-team">${D.team.map(t=>`<div class="cover-person">${e(t.name)}<small>${t.nim}</small></div>`).join('')}</div><div class="cover-academic">S1 Teknik Telekomunikasi · Fakultas Teknik Elektro · Telkom University Jakarta<br>Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. · <span>Studi kasus akademik</span></div></div>`;
+    return `<div class="editorial-cover-bar"><span class="cover-meta-left">Semester Ganjil 2026/2027</span><p class="cover-meta-brief">Rencana Proyek Pilot Data Hall Modular 500 kW IT · Kawasan PORTS–Pike Technology Campus, Piketon, Ohio (Groundbreaking 2026)</p><span class="cover-meta-right">Kelompok 2 · PAB-1</span></div><div class="editorial-hero"><h1 class="sr-only">PAB-1: PORTS–Pike Technology Campus, Pilot Data Hall 500 kW dalam 24 Minggu</h1><div class="cover-monument" aria-hidden="true">PAB–1</div><div class="cover-art editorial-art">${hallArt()}</div><div class="editorial-metrics-strip"><span><strong>500 kW IT</strong>Pilot 4 rak × 125 kW (Ekosistem 10 GW)</span><span><strong>24 Minggu</strong>Baseline W24 · 18 Jun 2027</span><span><strong>USD 4,704 Juta</strong>Investasi awal · ≈ Rp77,62 M</span><span><strong>PUE ≤ 1,25</strong>Target desain · Conditional GO</span></div></div><div class="cover-bottom"><div class="cover-team">${D.team.map(t=>`<div class="cover-person">${e(t.name)}<small>${t.nim}</small></div>`).join('')}</div><div class="cover-academic">S1 Teknik Telekomunikasi · Fakultas Teknik Elektro · Telkom University Jakarta<br>Dosen: Dr. I Ketut Agung Enriko, S.T., M.Sc. · <span>Pilot akademik berbasis proyek nyata PORTS (2026)</span></div></div>`;
   }
   function overview(){
     const items=[['Project charter','Tujuan, lingkup, dan bukti penerimaan',2],['WBS & Gantt chart','Pekerjaan, dependensi, dan jalur kritis',3],['Cost & financial analysis','Alokasi biaya, arus kas, dan kelayakan',4],['Resource plan & RACI','Kapasitas tim, vendor, dan akuntabilitas',6],['Risk management','Pemicu, mitigasi, dan pengendalian',7]];
@@ -255,11 +255,49 @@
   }
   const qaDefaultTab=idx=>({3:'wbs',4:'tco',5:'finance',6:'org',7:'risks',8:'evm'}[idx]||'finance');
   function renderQA(){
-    const qaList=[['pace','Pace 10 Menit & Checklist'],['finance','Rumus & Tabel Finansial'],['wbs','WBS & Dictionary'],['tco','TCO & Arus Kas B1–B6'],['org','Org Chart, Levelling & Comm'],['risks','Full 15-Risk Register'],['evm','Rumus EVM & Action Plan']];
+    const qaList=[['pace','Pace 10 Menit & Checklist'],['realworld','Konteks Nyata 2026 (PORTS)'],['finance','Rumus & Tabel Finansial'],['wbs','WBS & Dictionary'],['tco','TCO & Arus Kas B1–B6'],['org','Org Chart, Levelling & Comm'],['risks','Full 15-Risk Register'],['evm','Rumus EVM & Action Plan']];
     $('#qa-tabs').innerHTML=qaList.map(([k,label])=>`<button class="qa-tab ${state.qaTab===k?'active':''}" role="tab" aria-selected="${state.qaTab===k}" data-qa-switch="${k}">${label}</button>`).join('');
     const fm=D.financialModel, evmD=D.evmDetail;
     let body='';
-    if(state.qaTab==='pace'){
+    if(state.qaTab==='realworld'){
+      const rwRaci=[
+        ['Remediasi & clearance lahan eks-nuklir','A','C','I','I','I','I','I','R'],
+        ['Transfer & reindustrialisasi lahan (>350 ac)','A','R','C','I','I','C','C','I'],
+        ['Perizinan federal (FAST-41) & tapak','A','C','R','I','I','C','C','C'],
+        ['Konstruksi kampus AI modular (hingga 10 GW)','C','C','A/R','C','C','C','I','I'],
+        ['Arsitektur komputasi & anchor tenant','I','I','C','A/R','R','I','I','I'],
+        ['Upgrade transmisi listrik (USD 4,2 M)','I','I','C','I','I','A/R','I','I'],
+        ['Kampus daya nuklir SMR 1,2 GW (Oklo–Meta)','C','C','I','I','I','C','A/R','I'],
+        ['Rekrutmen lokal (PORTS Career Center)','I','A/R','C','C','I','C','C','C']
+      ];
+      body=`<div class="qa-grid-2">
+        <div>
+          <div class="subtle-label">PROGRES DUNIA NYATA 2026 · PORTS–PIKE TECHNOLOGY CAMPUS (PIKETON, OHIO)</div>
+          <table class="qa-table">
+            <thead><tr><th>Periode</th><th>Milestone Nyata</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">Berjalan</td><td><strong>Remediasi &amp; Transfer Lahan (DOE → SODI):</strong> &gt;350 acre (~10% dari 3.777 acre) bersih &amp; ditransfer; pembongkaran X-326/330/333 &amp; OSWDF paralel.</td><td><span class="ppt-tag pos">Aktif</span></td></tr>
+              <tr><td class="mono">Jan 2026</td><td><strong>Oklo Inc. &amp; Meta (SMR 1,2 GW):</strong> Oklo beli ~206 acre via SODI untuk kampus daya nuklir canggih 1,2 GW pemasok data center Meta.</td><td><span class="ppt-tag pos">Dibeli</span></td></tr>
+              <tr><td class="mono">20 Mar 2026</td><td><strong>Groundbreaking PORTS Campus:</strong> SoftBank/SB Energy + OpenAI + NVIDIA + DOE; rencana AI data center 10 GW + pembangkit gas 9,2 GW (USD 33,3 M) + transmisi AEP Ohio (USD 4,2 M).</td><td><span class="ppt-tag warn">Konstruksi</span></td></tr>
+              <tr><td class="mono">2026</td><td><strong>FAST-41 Federal Permitting:</strong> Masuk percepatan izin federal infrastruktur komputasi canggih (Permitting Council).</td><td><span class="ppt-tag warn">Perizinan</span></td></tr>
+              <tr><td class="mono">20 Mei 2026</td><td><strong>PORTS Recruitment &amp; Career Center:</strong> Resmi dibuka di OSU Endeavor Center (WBA1 &amp; SODI) untuk kebutuhan hingga &gt;10.000 pekerja/hari.</td><td><span class="ppt-tag pos">Beroperasi</span></td></tr>
+              <tr class="qa-total-row"><td class="mono"><strong>2028–2029</strong></td><td><strong>Target Operasi Tahap Awal (Phase 1):</strong> Kapasitas data center AI mulai online bertahap.</td><td><strong>Target</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="callout row-gap"><strong>Kaitan ke PAB-1:</strong> Proyek nyata berskala mega (10 GW, operasi 2028–2029); <strong>PAB-1 (500 kW IT, 24 mgg, USD 4,704 jt)</strong> adalah blok pilot modular akademik untuk menguji disiplin manajemen proyek sebelum replikasi skala penuh.</div>
+        </div>
+        <div>
+          <div class="subtle-label">MATRIKS RACI EKOSISTEM DUNIA NYATA PORTS–PIKE (2026)</div>
+          <div class="table-wrap">
+            <table class="qa-table">
+              <thead><tr><th>Paket Kerja Nyata</th><th class="center">DOE</th><th class="center">SODI</th><th class="center">SB Eng</th><th class="center">OpenAI</th><th class="center">NVIDIA</th><th class="center">AEP</th><th class="center">Oklo</th><th class="center">Cleanup</th></tr></thead>
+              <tbody>${rwRaci.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="center"><span class="raci-badge ${v.includes('A')?'a':v==='R'?'r':''}">${v}</span></td>`).join('')}</tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <p class="chart-note">Sumber terverifikasi 2026: U.S. DOE (energy.gov), Permitting Council (permitting.gov), SODI (sodidevelopment.org), NVIDIA, OpenAI, Oklo, &amp; AP News.</p>
+        </div>
+      </div>`;
+    }else if(state.qaTab==='pace'){
       body=`<div class="qa-grid-2">
         <div>
           <div class="subtle-label">TIMELINE PRESENTASI 10 MENIT (DISIPLIN PACE DOSEN)</div>

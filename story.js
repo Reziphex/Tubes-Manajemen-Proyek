@@ -23,9 +23,9 @@ window.PABStory = {
       ];
       return frame(`<div class="ppt-two-col ppt-overview">
         <div class="ppt-hero-card">
-          <span class="eyebrow">PILOT INFRASTRUKTUR AI</span>
+          <span class="eyebrow">PILOT MODULAR · KAWASAN PORTS–PIKE (OHIO)</span>
           <div class="big-num">500 <small>kW IT</small></div>
-          <p>Membangun pilot data hall modular 4 rak × 125 kW yang siap menerima perangkat komputasi dengan seluruh sistem teruji bersama.</p>
+          <p>Blok pilot 4 rak × 125 kW sebagai uji disiplin terukur di kawasan PORTS (groundbreaking 2026 menuju ekosistem AI 10 GW · operasi awal 2028–2029).</p>
           <div class="ppt-kpi-pair">
             <div><strong>24 <small>minggu</small></strong><span>Baseline W24 · 18 Jun 2027</span></div>
             <div><strong>USD 4,704 <small>jt</small></strong><span>Investasi awal (≈ Rp77,62 M)</span></div>
@@ -234,8 +234,9 @@ window.PABStory = {
             </table>
           </div>
           <div class="raci-explainer">
-            <span><strong>R</strong> Melaksanakan</span><span><strong>A</strong> Akuntabilitas akhir</span><span><strong>C</strong> Dikonsultasikan</span><span><strong>I</strong> Diinformasikan</span><span><strong>SP</strong> Sponsor</span>
-            <button class="qa-trigger-btn" data-qa-tab="org" style="margin-left:auto">Org Chart, Levelling &amp; Comm Plan ↗</button>
+            <span><strong>R</strong> Melaksanakan</span><span><strong>A</strong> Akuntabilitas akhir</span><span><strong>C</strong> Dikonsultasikan</span><span><strong>I</strong> Diinformasikan</span><span><strong>SP</strong> Sponsor (DOE/SODI)</span>
+            <button class="qa-trigger-btn" data-qa-tab="realworld" style="margin-left:auto">RACI Dunia Nyata 2026 ↗</button>
+            <button class="qa-trigger-btn" data-qa-tab="org">Org Chart &amp; Comm ↗</button>
           </div>
         </div>
       </div>`);
@@ -278,7 +279,7 @@ window.PABStory = {
             <p><strong>Pemicu:</strong> ${r[5]}</p>
             <p><strong>Mitigasi:</strong> ${r[6]}</p>
           </div>`).join('')}
-          ${callout('<strong>Dampak simulasi keterlambatan 1 minggu di W17:</strong> instalasi geser ke W19 → serah terima menjadi <strong>W25</strong> (sisa cadangan 1 minggu menuju toleransi W26).', 'orange')}
+          ${callout('<strong>Simulasi W17 &amp; Relevansi Nyata 2026:</strong> keterlambatan 1 mgg di W17 menggeser serah terima ke <strong>W25</strong> (sisa 1 mgg ke W26). Risiko teratas R01–R03 &amp; R15 mencerminkan bottleneck nyata PORTS (izin FAST-41, daya AEP Ohio, &amp; clearance lahan eks-DOE).', 'orange')}
         </div>
       </div>`);
     }
@@ -344,7 +345,7 @@ window.PABStory = {
           <div class="closing-steps">
             <div><span>01</span><strong>Lindungi W17</strong><p>Modul V1 dan peralatan M&amp;E V3 wajib siap bersamaan.</p></div>
             <div><span>02</span><strong>Buktikan W24</strong><p>Lulus SAT, IST 100% beban 4 jam, izin &amp; dokumen lengkap.</p></div>
-            <div><span>03</span><strong>Evaluasi Replikasi</strong><p>Gunakan data kinerja aktual &amp; lessons learned pilot PAB-1.</p></div>
+            <div><span>03</span><strong>Evaluasi Replikasi (Menuju 2028–2029)</strong><p>Gunakan data kinerja aktual &amp; lessons learned pilot PAB-1 untuk skala kampus AI PORTS.</p></div>
           </div>
           <div class="ppt-checklist-strip">
             <span>✓ Charter &amp; DoD</span>

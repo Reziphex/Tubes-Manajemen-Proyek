@@ -83,11 +83,11 @@ window.PAB = {
       "source": "Ringkasan Eksekutif",
       "duration": "30 detik · 0:00–0:30",
       "notes": [
-        "Selamat pagi/siang. Kami dari Kelompok 2 — Bagus, Alonso, Prana, dan Farhan — akan mempresentasikan rencana proyek terintegrasi PAB-1 di PORTS–Pike Technology Campus.",
-        "Bayangkan empat rak komputasi dengan total daya IT 500 kilowatt. Rak tersebut baru dapat beroperasi apabila daya, pendingin cair, konektivitas fiber, dan sistem pengawasan siap bersama. Pertanyaannya: bagaimana menyatukan semuanya dalam 24 minggu atau sampai W24 (Minggu ke-24, 18 Juni 2027)?",
-        "Presentasi ini mengalir dari penetapan ruang lingkup sampai pengujian mutu, pengendalian risiko, dan keputusan akhir. Seluruh angka mengikuti laporan studi kasus akademik kami."
+        "Selamat pagi/siang. Kami dari Kelompok 2 — Bagus, Alonso, Prana, dan Farhan — akan mempresentasikan rencana proyek terintegrasi PAB-1 di PORTS–Pike Technology Campus, Piketon, Ohio.",
+        "Di dunia nyata, kawasan eks-DOE PORTS seluas 3.777 acre ini baru saja groundbreaking Maret 2026 untuk ekosistem AI hingga 10 GW bersama SoftBank/SB Energy, OpenAI, NVIDIA, dan AEP Ohio dengan target operasi awal 2028–2029. Dalam studi kasus ini, kami memodelkan PAB-1 sebagai blok pilot modular 500 kW IT dalam 24 minggu (W24 / 18 Juni 2027) sebelum replikasi skala penuh.",
+        "Presentasi ini mengalir dari Executive Summary, Golden Slide solusi 4 sistem, jadwal & biaya, hingga risiko, pengendalian, dan keputusan akhir dalam disiplin waktu 10 menit."
       ],
-      "cue": "Perkenalkan Kelompok 2, tunjuk angka 500 kW IT, 24 Minggu (W24 = Minggu ke-24), USD 4,704 Juta, dan PUE <= 1,25 sebagai patokan utama.",
+      "cue": "Perkenalkan Kelompok 2, sebut konteks nyata Groundbreaking PORTS Maret 2026 (ekosistem AI 10 GW), lalu kunci angka pilot PAB-1: 500 kW IT, 24 Minggu, USD 4,704 Juta, dan PUE <= 1,25.",
       "glossary": [
         ["PAB-1", "Nama proyek pilot data hall modular 500 kW IT di PORTS–Pike Technology Campus."],
         ["W / W24", "W = Week (Minggu ke-). W24 = Minggu ke-24, target baseline serah terima (18 Jun 2027)."],
@@ -107,8 +107,8 @@ window.PAB = {
       "duration": "90 detik · 0:30–2:00",
       "badge": "EXECUTIVE SUMMARY",
       "notes": [
-        "Secara ringkas, proyek ini membangun pilot data hall modular 4 rak x 125 kilowatt yang siap menerima perangkat komputasi dengan seluruh sistem teruji bersama.",
-        "Di kartu kiri terlihat ringkasan eksekutifnya: durasi 24 minggu, investasi awal 4,704 juta dolar atau sekitar Rp77,62 miliar, NPV positif 423,1 ribu dolar, IRR 11,99 persen, balik modal 5,73 tahun, dengan rekomendasi awal Conditional GO atau lanjut bersyarat.",
+        "Secara ringkas, proyek ini membangun blok pilot data hall modular 4 rak x 125 kilowatt di kawasan PORTS–Pike Technology Campus (di mana >350 acre lahan bersih eks-DOE sudah ditransfer ke SODI dan proyek utama 10 GW telah groundbreaking Maret 2026).",
+        "Di kartu kiri terlihat Executive Summary-nya: durasi 24 minggu, investasi awal 4,704 juta dolar atau sekitar Rp77,62 miliar, NPV positif 423,1 ribu dolar, IRR 11,99 persen, balik modal 5,73 tahun, dengan rekomendasi awal Conditional GO atau lanjut bersyarat.",
         "Lima deliverable tugas besar terhubung dari atas ke bawah pada daftar di kanan: 01 Project Charter (apa & lingkup), 02 WBS & Gantt 24 minggu (kapan), 03 Anggaran & Kelayakan (berapa & layakkah), 04 Sumber Daya & RACI (siapa), dan 05 Risk Matrix & Kendali (risiko & bukti uji)."
       ],
       "cue": "Sorot strip Executive Review di kartu gelap (NPV, IRR, PBP, Conditional GO), lalu urutkan 01–05 di kanan. Tekan G untuk daftar slide.",
@@ -949,10 +949,10 @@ window.PAB = {
     ]
   ],
   "charterMeta": {
-    "sponsor": "Sponsor Proyek (Manajemen Kampus / Pemilik Investasi)",
-    "leader": "Project Leader (Perwakilan Operasi & Fasilitas)",
+    "sponsor": "DOE · SODI · Pemilik Investasi (Ekosistem PORTS 3.777 acre)",
+    "leader": "SB Energy / Operasi Fasilitas · PM Integrasi PAB-1",
     "pm": "Project Manager (PM — Integrasi Baseline)",
-    "stakeholders": "Tim internal (6 fungsi, 107 mgg-org), 4 vendor (V1 EPC, V2 Konsultan, V3 M&E, V4 Fiber), Tenant AI, Otoritas Izin"
+    "stakeholders": "Tim internal (6 fungsi, 107 mgg-org), 4 vendor (V1–V4), Tenant AI (OpenAI/NVIDIA), AEP Ohio, Otoritas FAST-41"
   },
   "wbsDictionary": [
     {
